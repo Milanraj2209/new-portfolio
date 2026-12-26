@@ -1,35 +1,53 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Sparkles, Brain, Code, Cpu, Target, CheckCircle2 } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { motion, useInView } from 'framer-motion';
+import { Sparkles, Brain, Code, Cpu, Target, Shield, Layers, Rocket, Zap } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext.jsx';
+
+const ICON_MAP = { Brain, Code, Cpu, Target, Shield, Layers, Rocket, Zap };
+
+function AnimatedMetricValue({ value }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, margin: '-40px' });
+  const raw = String(value || '');
+  const match = raw.match(/^(\d+(?:\.\d+)?)(.*)$/);
+  const [display, setDisplay] = useState(match ? `0${match[2]}` : raw);
+
+  useEffect(() => {
+    if (!inView || !match) {
+      if (!match) setDisplay(raw);
+      return;
+    }
+    const target = parseFloat(match[1]);
+    const suffix = match[2];
+    const hasDecimal = match[1].includes('.');
+    const duration = 1100;
+    const start = performance.now();
+    let rafId = null;
+
+    const frame = (now) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const current = target * eased;
+      setDisplay(`${hasDecimal ? current.toFixed(1) : Math.round(current)}${suffix}`);
+      if (t < 1) rafId = requestAnimationFrame(frame);
+    };
+    rafId = requestAnimationFrame(frame);
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, [inView, raw]);
+
+  return (
+    <span ref={ref} className="metric-val">
+      {display}
+    </span>
+  );
+}
 
 export default function AboutSection() {
   const { data } = usePortfolio();
   const { profile } = data;
-
-
-  const highlights = [
-    {
-      icon: Brain,
-      title: 'AI & Machine Learning',
-      desc: 'Developing computer vision architectures and generative AI workflows that solve practical problems.'
-    },
-    {
-      icon: Code,
-      title: 'Modern Full-Stack',
-      desc: 'Crafting responsive, secure, and performant web applications using React, Python, and cloud infrastructure.'
-    },
-    {
-      icon: Cpu,
-      title: 'Automation & Systems',
-      desc: 'Building automated screening, data pipelines, and sentiment listening monitors with real-time feedback.'
-    },
-    {
-      icon: Target,
-      title: 'Product-First Mindset',
-      desc: 'Obsessed with turning rough concepts into intuitive, reliable digital products people love using.'
-    }
-  ];
+  const pillars = data.aboutPillars || [];
 
   return (
     <section className="section about-section section-shell" id="about">
@@ -40,7 +58,6 @@ export default function AboutSection() {
       </div>
 
       <div className="about-grid-layout">
-        {/* Left Column: Big Typographic Statement */}
         <motion.div
           className="about-headline-col"
           initial={{ opacity: 0, x: -30 }}
@@ -58,16 +75,15 @@ export default function AboutSection() {
           </h2>
 
           <div className="about-metrics-row">
-            {profile.metrics.map((metric, i) => (
-              <div key={i} className="metric-box">
-                <span className="metric-val">{metric.value}</span>
+            {(profile.metrics || []).map((metric, i) => (
+              <div key={i} className="metric-box liquid-sheen-card">
+                <AnimatedMetricValue value={metric.value} />
                 <span className="metric-lbl">{metric.label}</span>
               </div>
             ))}
           </div>
         </motion.div>
 
-        {/* Right Column: Bio Narrative & High-Tech 3D Cards */}
         <motion.div
           className="about-content-col"
           initial={{ opacity: 0, x: 30 }}
@@ -75,23 +91,26 @@ export default function AboutSection() {
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.15 }}
         >
-          <div className="bio-lead-card">
+          <div className="bio-lead-card liquid-sheen-card">
             <p className="bio-lead-text">{profile.bio}</p>
             <p className="bio-secondary-text">{profile.extendedBio}</p>
           </div>
 
-          {/* Interactive Feature Cards */}
           <div className="about-features-grid">
-            {highlights.map((item, index) => {
-              const Icon = item.icon;
+            {pillars.map((item, index) => {
+              const Icon = ICON_MAP[item.icon] || Brain;
               return (
-                <div key={index} className="about-feature-card">
+                <motion.div
+                  key={index}
+                  className="about-feature-card liquid-sheen-card"
+                  whileHover={{ y: -5, transition: { duration: 0.25 } }}
+                >
                   <div className="card-top-icon">
                     <Icon size={18} />
                   </div>
                   <h4>{item.title}</h4>
                   <p>{item.desc}</p>
-                </div>
+                </motion.div>
               );
             })}
           </div>

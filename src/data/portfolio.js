@@ -2,11 +2,11 @@ export const profile = {
   name: 'Milan Raj',
   role: 'Developer & Digital Innovation Specialist',
   intro: 'I turn ideas into useful digital experiences — blending web development, AI, automation and creative problem-solving.',
-  email: 'your.email@example.com', // Replace with your professional email
-  location: 'India',
+  email: 'milanraj5942@gmail.com',
+  location: 'Phagwara, Punjab, India',
   socials: [
-    { label: 'GitHub', href: 'https://github.com/' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/' },
+    { label: 'GitHub', href: 'https://github.com/Milanraj2209' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/milanraj' },
   ],
 };
 

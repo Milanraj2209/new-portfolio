@@ -1,11 +1,10 @@
 import React from 'react';
-import { ArrowUp, Github, Linkedin, Mail, Heart, Sparkles } from 'lucide-react';
+import { ArrowUp, Github, Linkedin, Mail, Sparkles } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext.jsx';
 
 export default function Footer() {
   const { data } = usePortfolio();
   const { profile } = data;
-
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -19,13 +18,14 @@ export default function Footer() {
         <div className="footer-main-row">
           <div className="footer-brand-col">
             <div className="footer-brand">
-              <span className="brand-badge">MR</span>
+              <span className="brand-badge">{profile.initials || 'MR'}</span>
               <span className="brand-title">
-                MILAN RAJ<span className="brand-dot">.</span>
+                {profile.name.toUpperCase()}<span className="brand-dot">.</span>
               </span>
             </div>
             <p className="footer-motto">
-              Engineering intelligent systems, generative AI integrations, and cinematic 3D digital experiences.
+              {data.footer?.motto ||
+                'Engineering intelligent systems, generative AI integrations, and cinematic 3D digital experiences.'}
             </p>
           </div>
 
@@ -37,6 +37,7 @@ export default function Footer() {
               <a href="#skills">Skills</a>
               <a href="#projects">Projects</a>
               <a href="#experience">Experience</a>
+              <a href="#hobbies">Hobbies</a>
               <a href="#contact">Contact</a>
             </div>
           </div>
@@ -47,7 +48,7 @@ export default function Footer() {
               <a
                 href={profile.socials.github}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 aria-label="GitHub"
               >
                 <Github size={18} />
@@ -56,16 +57,13 @@ export default function Footer() {
               <a
                 href={profile.socials.linkedin}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 aria-label="LinkedIn"
               >
                 <Linkedin size={18} />
                 <span>LinkedIn</span>
               </a>
-              <a
-                href={`mailto:${profile.email}`}
-                aria-label="Email"
-              >
+              <a href={`mailto:${profile.email}`} aria-label="Email">
                 <Mail size={18} />
                 <span>Email</span>
               </a>
@@ -75,12 +73,12 @@ export default function Footer() {
 
         <div className="footer-bottom-row">
           <div className="footer-copyright">
-            © {new Date().getFullYear()} MILAN RAJ. ALL RIGHTS RESERVED.
+            © {new Date().getFullYear()} {profile.name.toUpperCase()}. ALL RIGHTS RESERVED.
           </div>
 
           <div className="footer-tag">
             <Sparkles size={12} className="tag-sparkle" />
-            <span>DESIGNED WITH PASSION & CINEMATIC 3D WEBGL</span>
+            <span>{data.footer?.tagline || 'DESIGNED WITH LIQUID GLASS & 3D WEBGL'}</span>
           </div>
 
           <button

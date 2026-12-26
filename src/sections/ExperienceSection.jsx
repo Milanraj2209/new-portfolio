@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Briefcase, Calendar, MapPin, Building, CheckCircle2, Sparkles, TrendingUp } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext.jsx';
+import CircuitHub from '../components/CircuitHub.jsx';
 
 export default function ExperienceSection() {
   const { data } = usePortfolio();
@@ -30,6 +31,9 @@ export default function ExperienceSection() {
           Real-world industry impact, brand protection, digital governance, and independent innovation in emerging technology domains.
         </p>
       </div>
+
+      {/* Animated CPU Chip & PCB Circuit Trace Architecture */}
+      <CircuitHub />
 
       <div className="timeline-container">
         <div className="timeline-line-glow" />

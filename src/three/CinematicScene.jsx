@@ -3,14 +3,15 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import { Float, Stars, Sparkles } from '@react-three/drei';
 import * as THREE from 'three';
 import CharacterModel from './CharacterModel.jsx';
+import { usePortfolio } from '../context/PortfolioContext.jsx';
 
-// Volumetric Spotlight Cone Beam (like the cinema reference video)
-function VolumetricLightBeam() {
+function VolumetricLightBeam({ isLight }) {
   const beamRef = useRef();
 
   useFrame(({ clock }) => {
     if (beamRef.current) {
-      beamRef.current.material.opacity = 0.045 + Math.sin(clock.getElapsedTime() * 1.2) * 0.01;
+      const base = isLight ? 0.06 : 0.045;
+      beamRef.current.material.opacity = base + Math.sin(clock.getElapsedTime() * 1.2) * 0.012;
     }
   });
 
@@ -18,9 +19,9 @@ function VolumetricLightBeam() {
     <mesh ref={beamRef} position={[0, 2.8, -1.2]} rotation={[0.08, 0, 0]}>
       <coneGeometry args={[3.2, 7.5, 48, 1, true]} />
       <meshBasicMaterial
-        color="#c8b5ff"
+        color={isLight ? '#dc2626' : '#fee2e2'}
         transparent
-        opacity={0.045}
+        opacity={isLight ? 0.06 : 0.045}
         side={THREE.DoubleSide}
         depthWrite={false}
       />
@@ -28,8 +29,7 @@ function VolumetricLightBeam() {
   );
 }
 
-// Interactive floating 3D tech geometric badges that orbit around the character
-function FloatingTechOrbs() {
+function FloatingTechOrbs({ isLight }) {
   const groupRef = useRef();
 
   useFrame(({ clock }) => {
@@ -40,59 +40,55 @@ function FloatingTechOrbs() {
 
   return (
     <group ref={groupRef} position={[0, 0, 0]}>
-      {/* 3D React Atom Orb (Cyan/Blue) */}
       <Float speed={2} rotationIntensity={0.8} floatIntensity={0.5}>
         <mesh position={[-2.2, 0.8, -0.6]}>
           <octahedronGeometry args={[0.22, 0]} />
           <meshStandardMaterial
-            color="#38bdf8"
-            emissive="#0284c7"
-            emissiveIntensity={0.6}
+            color={isLight ? '#0a0a0a' : '#ffffff'}
+            emissive="#dc2626"
+            emissiveIntensity={isLight ? 0.35 : 0.65}
             roughness={0.2}
-            metalness={0.8}
+            metalness={0.85}
             wireframe
           />
         </mesh>
       </Float>
 
-      {/* 3D AI Brain Torus (Purple/Violet) */}
       <Float speed={2.5} rotationIntensity={1} floatIntensity={0.6}>
         <mesh position={[2.2, 0.9, -0.4]}>
           <torusGeometry args={[0.24, 0.08, 16, 32]} />
           <meshStandardMaterial
-            color="#a855f7"
-            emissive="#7e22ce"
-            emissiveIntensity={0.8}
-            roughness={0.1}
+            color="#dc2626"
+            emissive="#991b1b"
+            emissiveIntensity={isLight ? 0.45 : 0.85}
+            roughness={0.12}
             metalness={0.9}
           />
         </mesh>
       </Float>
 
-      {/* 3D Neural Icosahedron (Electric Pink) */}
       <Float speed={1.8} rotationIntensity={0.9} floatIntensity={0.4}>
         <mesh position={[-1.8, -0.9, 0.5]}>
           <icosahedronGeometry args={[0.2, 0]} />
           <meshStandardMaterial
-            color="#ec4899"
-            emissive="#db2777"
-            emissiveIntensity={0.7}
-            roughness={0.3}
-            metalness={0.7}
+            color={isLight ? '#b91c1c' : '#ef4444'}
+            emissive={isLight ? '#7f1d1d' : '#b91c1c'}
+            emissiveIntensity={isLight ? 0.35 : 0.7}
+            roughness={0.25}
+            metalness={0.75}
           />
         </mesh>
       </Float>
 
-      {/* 3D Code Diamond (Emerald) */}
       <Float speed={2.2} rotationIntensity={0.7} floatIntensity={0.5}>
         <mesh position={[1.9, -0.85, 0.6]}>
           <octahedronGeometry args={[0.18, 0]} />
           <meshStandardMaterial
-            color="#10b981"
-            emissive="#059669"
-            emissiveIntensity={0.6}
+            color={isLight ? '#27272a' : '#f4f4f5'}
+            emissive={isLight ? '#dc2626' : '#7f1d1d'}
+            emissiveIntensity={isLight ? 0.3 : 0.55}
             roughness={0.2}
-            metalness={0.8}
+            metalness={0.85}
           />
         </mesh>
       </Float>
@@ -100,10 +96,8 @@ function FloatingTechOrbs() {
   );
 }
 
-// Camera controller reacting to mouse and smooth dampening
 function CameraController({ mousePosition }) {
   useFrame(({ camera }) => {
-    // Smooth camera drift towards mouse
     camera.position.x = THREE.MathUtils.lerp(camera.position.x, 0.1 + mousePosition.x * 0.45, 0.035);
     camera.position.y = THREE.MathUtils.lerp(camera.position.y, 0.05 + mousePosition.y * 0.22, 0.035);
     camera.lookAt(0.15, -0.1, 0);
@@ -111,8 +105,9 @@ function CameraController({ mousePosition }) {
   return null;
 }
 
-
 export default function CinematicScene() {
+  const { theme } = usePortfolio();
+  const isLight = theme === 'light';
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
@@ -136,48 +131,57 @@ export default function CinematicScene() {
         <Suspense fallback={null}>
           <CameraController mousePosition={mousePosition} />
 
-          {/* Ambient Studio Lighting */}
-          <ambientLight intensity={0.8} color="#ffffff" />
+          {/* Theme-aware studio lighting */}
+          <ambientLight intensity={isLight ? 1.15 : 0.8} color="#ffffff" />
 
-          {/* Dramatic Overhead Cinema Spotlight */}
           <spotLight
             position={[0, 6, 3.2]}
             angle={0.52}
             penumbra={0.85}
-            intensity={110}
-            color="#f1edff"
+            intensity={isLight ? 80 : 110}
+            color={isLight ? '#ffffff' : '#fff5f5'}
             castShadow
           />
 
-          {/* Electric Purple Key Rim Light (Left) */}
-          <pointLight position={[-3.2, 0.4, 2.2]} intensity={24} color="#a855f7" distance={8} />
-
-          {/* Neon Cyan/Blue Accent Rim Light (Right) */}
-          <pointLight position={[3.2, -0.2, 1.8]} intensity={20} color="#38bdf8" distance={8} />
-
-          {/* Soft Ground Bounce Fill Light */}
-          <pointLight position={[0, -2, 2]} intensity={8} color="#818cf8" />
-
-          {/* Volumetric Cinema Beam Effect */}
-          <VolumetricLightBeam />
-
-          {/* Floating Atmospheric Cinematic Particles */}
-          <Stars radius={42} depth={25} count={1200} factor={2.5} saturation={0} fade speed={0.4} />
-          <Sparkles
-            count={95}
-            scale={[9, 6, 4]}
-            size={1.6}
-            speed={0.3}
-            opacity={0.5}
-            color="#c4b5fd"
+          <pointLight
+            position={[-3.2, 0.4, 2.2]}
+            intensity={isLight ? 18 : 26}
+            color="#dc2626"
+            distance={8}
           />
 
-          {/* Orbiting 3D Interactive Tech Elements */}
-          <FloatingTechOrbs />
+          <pointLight
+            position={[3.2, -0.2, 1.8]}
+            intensity={isLight ? 14 : 20}
+            color={isLight ? '#0a0a0a' : '#ffffff'}
+            distance={8}
+          />
 
-          {/* Floating Character Container */}
+          <pointLight
+            position={[0, -2, 2]}
+            intensity={isLight ? 7 : 10}
+            color="#991b1b"
+          />
+
+          <VolumetricLightBeam isLight={isLight} />
+
+          {!isLight && (
+            <Stars radius={42} depth={25} count={1200} factor={2.5} saturation={0} fade speed={0.4} />
+          )}
+
+          <Sparkles
+            count={isLight ? 55 : 95}
+            scale={[9, 6, 4]}
+            size={isLight ? 2.1 : 1.6}
+            speed={0.3}
+            opacity={isLight ? 0.55 : 0.5}
+            color={isLight ? '#dc2626' : '#f87171'}
+          />
+
+          <FloatingTechOrbs isLight={isLight} />
+
           <Float speed={1.3} rotationIntensity={0.03} floatIntensity={0.16}>
-            <CharacterModel mousePosition={mousePosition} />
+            <CharacterModel mousePosition={mousePosition} isLight={isLight} />
           </Float>
         </Suspense>
       </Canvas>

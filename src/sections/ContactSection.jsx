@@ -8,7 +8,6 @@ export default function ContactSection() {
   const { data } = usePortfolio();
   const { profile } = data;
 
-
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -18,16 +17,15 @@ export default function ContactSection() {
 
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [errorNotice, setErrorNotice] = useState('');
+
+  const recipientEmail = profile.email || 'milanraj5942@gmail.com';
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
-    setErrorNotice('');
 
     try {
-      // Send directly to milanraj5942@gmail.com via secure FormSubmit AJAX
-      const response = await fetch('https://formsubmit.co/ajax/milanraj5942@gmail.com', {
+      const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(recipientEmail)}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -50,11 +48,10 @@ export default function ContactSection() {
           particleCount: 80,
           spread: 70,
           origin: { y: 0.7 },
-          colors: ['#a855f7', '#38bdf8', '#ec4899', '#ffffff']
+          colors: ['#dc2626', '#ef4444', '#ffffff', '#111111']
         });
       } else {
-        // Fallback: trigger user's default email client pre-filled
-        const mailtoLink = `mailto:milanraj5942@gmail.com?subject=${encodeURIComponent(
+        const mailtoLink = `mailto:${recipientEmail}?subject=${encodeURIComponent(
           formData.subject || 'Portfolio Inquiry'
         )}&body=${encodeURIComponent(
           `From: ${formData.name} (${formData.email})\n\nMessage:\n${formData.message}`
@@ -63,8 +60,7 @@ export default function ContactSection() {
         setSubmitted(true);
       }
     } catch (err) {
-      // In case of network/offline issues, open mail client fallback
-      const mailtoLink = `mailto:milanraj5942@gmail.com?subject=${encodeURIComponent(
+      const mailtoLink = `mailto:${recipientEmail}?subject=${encodeURIComponent(
         formData.subject || 'Portfolio Inquiry'
       )}&body=${encodeURIComponent(
         `From: ${formData.name} (${formData.email})\n\nMessage:\n${formData.message}`
@@ -86,7 +82,6 @@ export default function ContactSection() {
 
       <div className="contact-container">
         <div className="contact-grid">
-          {/* Left Column: Direct Info & Futuristic Status Orb */}
           <motion.div
             className="contact-info-panel"
             initial={{ opacity: 0, x: -30 }}
@@ -106,8 +101,7 @@ export default function ContactSection() {
               Have a cutting-edge vision, an AI engineering initiative, or a complex web application waiting to be built? I'm ready to turn your ideas into functional, beautifully engineered digital experiences.
             </p>
 
-            {/* Live Status indicator card */}
-            <div className="contact-status-card">
+            <div className="contact-status-card liquid-sheen-card">
               <div className="pulse-signal">
                 <span className="pulse-dot" />
                 <span className="pulse-ring" />
@@ -118,19 +112,18 @@ export default function ContactSection() {
               </div>
             </div>
 
-            {/* Quick Connect details */}
             <div className="contact-quick-links">
-              <a href={profile.socials.email} className="quick-item">
+              <a href={`mailto:${recipientEmail}`} className="quick-item liquid-sheen-card">
                 <div className="quick-icon">
                   <Mail size={16} />
                 </div>
                 <div>
                   <small>PRIMARY DIRECT INBOX</small>
-                  <span>{profile.email}</span>
+                  <span>{recipientEmail}</span>
                 </div>
               </a>
 
-              <div className="quick-item">
+              <div className="quick-item liquid-sheen-card">
                 <div className="quick-icon">
                   <User size={16} />
                 </div>
@@ -141,12 +134,11 @@ export default function ContactSection() {
               </div>
             </div>
 
-            {/* Social channels */}
             <div className="contact-socials-row">
               <a
                 href={profile.socials.github}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="social-btn"
                 aria-label="GitHub Profile"
               >
@@ -156,7 +148,7 @@ export default function ContactSection() {
               <a
                 href={profile.socials.linkedin}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="social-btn"
                 aria-label="LinkedIn Profile"
               >
@@ -164,7 +156,7 @@ export default function ContactSection() {
                 <span>LinkedIn</span>
               </a>
               <a
-                href={`mailto:${profile.email}`}
+                href={`mailto:${recipientEmail}`}
                 className="social-btn"
                 aria-label="Email Milan"
               >
@@ -174,9 +166,8 @@ export default function ContactSection() {
             </div>
           </motion.div>
 
-          {/* Right Column: High-tech Glassmorphism Contact Form */}
           <motion.div
-            className="contact-form-panel"
+            className="contact-form-panel liquid-sheen-card"
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}

@@ -1,8 +1,17 @@
 export const portfolioData = {
+  loader: {
+    badge: 'PORTFOLIO EXPERIENCE 2026',
+    welcomeText: 'स्वागत है',
+    name: 'MILAN RAJ',
+    subtitle: 'AI Engineer & Creative Full-Stack Developer',
+    enterLabel: 'ENTER'
+  },
+
   profile: {
     name: 'Milan Raj',
+    initials: 'MR',
     title: 'Transforming Ideas Into Digital Experiences.',
-    roles: ['AI Enthusiast', 'Developer', 'Digital Innovation Specialist'],
+    roles: ['AI Enthusiast', 'Full-Stack Developer', 'Computer Vision Builder', 'Creative 3D Engineer'],
     roleString: 'AI Enthusiast | Developer | Digital Innovation Specialist',
     heroTagline: 'CREATIVE 3D DEVELOPER & AI INNOVATION SPECIALIST',
     status: 'AVAILABLE FOR OPPORTUNITIES',
@@ -11,7 +20,9 @@ export const portfolioData = {
     extendedBio: "With a builder mindset and an eye for high-polish interactivity, I bridge cutting-edge AI models, computer vision systems, and robust full-stack web applications into seamless, production-ready experiences.",
     email: 'milanraj5942@gmail.com',
     location: 'Phagwara, Punjab, India',
-    resumeUrl: '#contact', // Add resume PDF path e.g. '/resume.pdf'
+    geoCoords: '31.3260° N, 75.5762° E',
+    geoLabel: 'PUNJAB, INDIA',
+    resumeUrl: '#contact', // Replace with '/resume.pdf' once added to public/
     socials: {
       github: 'https://github.com/Milanraj2209',
       linkedin: 'https://www.linkedin.com/in/milanraj',
@@ -25,34 +36,106 @@ export const portfolioData = {
     ]
   },
 
+  aboutPillars: [
+    {
+      icon: 'Brain',
+      title: 'AI & Machine Learning',
+      desc: 'Developing computer vision architectures and generative AI workflows that solve practical problems.'
+    },
+    {
+      icon: 'Code',
+      title: 'Modern Full-Stack',
+      desc: 'Crafting responsive, secure, and performant web applications using React, Python, and cloud infrastructure.'
+    },
+    {
+      icon: 'Cpu',
+      title: 'Automation & Systems',
+      desc: 'Building automated screening, data pipelines, and sentiment listening monitors with real-time feedback.'
+    },
+    {
+      icon: 'Target',
+      title: 'Product-First Mindset',
+      desc: 'Obsessed with turning rough concepts into intuitive, reliable digital products people love using.'
+    }
+  ],
+
+  marquee: [
+    'REACT.JS',
+    'THREE.JS / WEBGL',
+    'PYTHON',
+    'FASTAPI',
+    'YOLOV8',
+    'PYTORCH',
+    'GENERATIVE AI',
+    'LANGCHAIN',
+    'FIREBASE',
+    'MONGODB',
+    'AUTOMATION',
+    '3D INTERACTIVITY'
+  ],
+
+  circuitHub: {
+    chipLabel: 'MILAN.CORE',
+    chipSubtitle: 'AI · SYSTEMS · WEBGL',
+    cards: [
+      {
+        id: 'ai-cv',
+        icon: 'Brain',
+        title: 'AI & Computer Vision',
+        href: '#projects',
+        meta: 'YOLOv8 · PyTorch · Generative AI · LangChain',
+        desc: 'Building real-time sentiment listening (SocialPulse AI), indigenous cattle breed detection, and intelligent automation pipelines.',
+        accent: 'red'
+      },
+      {
+        id: 'lpu',
+        icon: 'Building2',
+        title: 'Lovely Professional University',
+        href: '#experience',
+        meta: 'Digital Brand Strategy · June 2026 — Present',
+        desc: 'Monitoring online conversations across 20+ platforms, safeguarding brand accuracy, and delivering real-time insights.',
+        accent: 'white'
+      },
+      {
+        id: 'fullstack',
+        icon: 'Code2',
+        title: 'Full-Stack & 3D WebGL',
+        href: '#projects',
+        meta: 'React · Three.js · FastAPI · Firebase',
+        desc: 'Engineering secure proctored exams, cohort portals, and high-polish interactive 3D web experiences.',
+        accent: 'crimson'
+      }
+    ]
+  },
+
   skills: {
     frontend: [
-      { name: 'React.js', level: 95, icon: '⚛️', color: '#61DAFB' },
-      { name: 'JavaScript (ES6+)', level: 92, icon: '⚡', color: '#F7DF1E' },
-      { name: 'HTML5 & CSS3', level: 95, icon: '🎨', color: '#E34F26' },
-      { name: 'Tailwind CSS', level: 90, icon: '🌊', color: '#38BDF8' },
-      { name: 'Three.js / WebGL', level: 85, icon: '🌐', color: '#A855F7' }
+      { name: 'React.js', level: 95, icon: '⚛️', color: '#ef4444' },
+      { name: 'JavaScript (ES6+)', level: 92, icon: '⚡', color: '#b91c1c' },
+      { name: 'HTML5 & CSS3', level: 95, icon: '🎨', color: '#dc2626' },
+      { name: 'Tailwind CSS', level: 90, icon: '🌊', color: '#ef4444' },
+      { name: 'Three.js / WebGL', level: 85, icon: '🌐', color: '#dc2626' }
     ],
     backend: [
-      { name: 'Python', level: 92, icon: '🐍', color: '#3776AB' },
-      { name: 'FastAPI', level: 88, icon: '⚡', color: '#009688' },
-      { name: 'Flask', level: 85, icon: '🧪', color: '#FFFFFF' },
-      { name: 'REST APIs', level: 94, icon: '🔌', color: '#6366F1' }
+      { name: 'Python', level: 92, icon: '🐍', color: '#ef4444' },
+      { name: 'FastAPI', level: 88, icon: '⚡', color: '#b91c1c' },
+      { name: 'Flask', level: 85, icon: '🧪', color: '#ffffff' },
+      { name: 'REST APIs', level: 94, icon: '🔌', color: '#ef4444' }
     ],
     ai_ml: [
-      { name: 'Generative AI', level: 90, icon: '🧠', color: '#EC4899' },
-      { name: 'Machine Learning', level: 88, icon: '🤖', color: '#8B5CF6' },
-      { name: 'YOLOv8', level: 86, icon: '👁️', color: '#10B981' },
-      { name: 'PyTorch', level: 82, icon: '🔥', color: '#EE4C2C' },
-      { name: 'TensorFlow', level: 80, icon: '📊', color: '#FF6F00' },
-      { name: 'LangChain', level: 85, icon: '🔗', color: '#3B82F6' }
+      { name: 'Generative AI', level: 90, icon: '🧠', color: '#dc2626' },
+      { name: 'Machine Learning', level: 88, icon: '🤖', color: '#dc2626' },
+      { name: 'YOLOv8', level: 86, icon: '👁️', color: '#b91c1c' },
+      { name: 'PyTorch', level: 82, icon: '🔥', color: '#dc2626' },
+      { name: 'TensorFlow', level: 80, icon: '📊', color: '#b91c1c' },
+      { name: 'LangChain', level: 85, icon: '🔗', color: '#ef4444' }
     ],
     tools: [
-      { name: 'Firebase', level: 90, icon: '🔥', color: '#FFCA28' },
-      { name: 'MongoDB', level: 88, icon: '🍃', color: '#47A248' },
-      { name: 'Google Cloud (GCP)', level: 82, icon: '☁️', color: '#4285F4' },
-      { name: 'GitHub & CI/CD', level: 92, icon: '🐙', color: '#E2E8F0' },
-      { name: 'Vercel', level: 94, icon: '▲', color: '#FFFFFF' }
+      { name: 'Firebase', level: 90, icon: '🔥', color: '#b91c1c' },
+      { name: 'MongoDB', level: 88, icon: '🍃', color: '#b91c1c' },
+      { name: 'Google Cloud (GCP)', level: 82, icon: '☁️', color: '#ef4444' },
+      { name: 'GitHub & CI/CD', level: 92, icon: '🐙', color: '#ffffff' },
+      { name: 'Vercel', level: 94, icon: '▲', color: '#ffffff' }
     ]
   },
 
@@ -62,7 +145,7 @@ export const portfolioData = {
       number: '01',
       title: 'SocialPulse AI',
       category: 'AI · Social Media Listening & Analytics',
-      accentColor: '#8b5cf6',
+      accentColor: '#dc2626',
       badge: 'Live Platform',
       description: 'An AI-powered social media sentiment analysis and monitoring platform designed to track brand health, analyze audience sentiment in real-time, detect negative mentions, and empower teams with actionable intelligence.',
       features: [
@@ -75,7 +158,7 @@ export const portfolioData = {
       ],
       techStack: ['React', 'Firebase', 'Gemini API', 'Sentiment NLP', 'Vite'],
       liveUrl: 'https://socialpulseai-iota.vercel.app/',
-      githubUrl: 'https://github.com/milanraj/socialpulse-ai',
+      githubUrl: 'https://github.com/Milanraj2209',
       featured: true
     },
     {
@@ -83,7 +166,7 @@ export const portfolioData = {
       number: '02',
       title: 'AI Cattle Breed Recognition',
       category: 'Computer Vision · Deep Learning · Research',
-      accentColor: '#3b82f6',
+      accentColor: '#dc2626',
       badge: 'Research Project',
       description: 'An advanced AI-based computer vision architecture specifically developed for accurately identifying and classifying Indian indigenous cattle and buffalo breeds from field images.',
       features: [
@@ -95,7 +178,7 @@ export const portfolioData = {
       ],
       techStack: ['YOLOv8', 'PyTorch', 'Computer Vision', 'Python', 'FastAPI'],
       liveUrl: '#contact',
-      githubUrl: 'https://github.com/milanraj/cattle-breed-recognition',
+      githubUrl: 'https://github.com/Milanraj2209',
       featured: true
     },
     {
@@ -103,7 +186,7 @@ export const portfolioData = {
       number: '03',
       title: 'Online Protected Examination System',
       category: 'Full-Stack Web App · Computer Vision · Security',
-      accentColor: '#ec4899',
+      accentColor: '#dc2626',
       badge: 'Secure Platform',
       description: 'An enterprise-grade online examination and proctoring platform with dedicated role-based portals for students, educators, and administrators featuring automated AI monitoring and identity verification.',
       features: [
@@ -115,7 +198,7 @@ export const portfolioData = {
       ],
       techStack: ['React', 'FastAPI', 'Webcam AI', 'MongoDB', 'JWT Auth'],
       liveUrl: '#contact',
-      githubUrl: 'https://github.com/milanraj/online-protected-exam',
+      githubUrl: 'https://github.com/Milanraj2209',
       featured: true
     },
     {
@@ -123,7 +206,7 @@ export const portfolioData = {
       number: '04',
       title: 'Student Target Management Portal',
       category: 'EdTech Portal · Workflow Automation · Analytics',
-      accentColor: '#10b981',
+      accentColor: '#b91c1c',
       badge: 'Workflow Automation',
       description: 'A productivity and goal-tracking portal engineered for academic institutions to streamline target assignment, submission collection, and progress auditing across multiple cohorts.',
       features: [
@@ -135,7 +218,7 @@ export const portfolioData = {
       ],
       techStack: ['React', 'Node.js', 'Firebase', 'Tailwind CSS', 'Chart.js'],
       liveUrl: '#contact',
-      githubUrl: 'https://github.com/milanraj/student-target-management',
+      githubUrl: 'https://github.com/Milanraj2209',
       featured: true
     }
   ],
@@ -165,5 +248,34 @@ export const portfolioData = {
         'Crafted high-performance 3D interactive web experiences using Three.js and React'
       ]
     }
-  ]
+  ],
+
+  hobbies: {
+    heading: 'My Hobbies',
+    subtitle: 'Beyond code — exploring ideas, creativity, and technology that spark curiosity.',
+    highlight: 'Focused on AI Innovation, Automation & Creative 3D Tech',
+    left: [
+      'Generative AI Experiments',
+      'Prompt Engineering',
+      'Computer Vision Research',
+      'Building Web Tools',
+      '3D & WebGL Design',
+      'Open-Source Exploration',
+      'UI Micro-Interactions'
+    ],
+    right: [
+      'Photography',
+      'Tech Meetups & Hackathons',
+      'Strategy Gaming',
+      'Fitness & Mindfulness',
+      'Digital Art & Visuals',
+      'Video Editing',
+      'Continuous Learning'
+    ]
+  },
+
+  footer: {
+    motto: 'Engineering intelligent systems, generative AI integrations, and cinematic 3D digital experiences.',
+    tagline: 'DESIGNED WITH LIQUID GLASS & 3D WEBGL'
+  }
 };

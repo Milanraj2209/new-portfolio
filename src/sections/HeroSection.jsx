@@ -1,13 +1,28 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { ArrowUpRight, ArrowDown, FileText, Sparkles, Terminal } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowUpRight, FileText, Sparkles, Terminal } from 'lucide-react';
 import CinematicScene from '../three/CinematicScene.jsx';
 import { usePortfolio } from '../context/PortfolioContext.jsx';
 
 export default function HeroSection() {
   const { data } = usePortfolio();
   const { profile } = data;
+  const roles = profile.roles?.length
+    ? profile.roles
+    : ['AI Enthusiast', 'Developer', 'Digital Innovation Specialist'];
+  const [roleIdx, setRoleIdx] = useState(0);
 
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setRoleIdx((prev) => (prev + 1) % roles.length);
+    }, 2600);
+    return () => clearInterval(timer);
+  }, [roles.length]);
+
+  const nameParts = (profile.name || 'Milan Raj').trim().split(' ');
+  const firstName = nameParts[0] || 'Milan';
+  const lastName = nameParts.slice(1).join(' ') || '';
+  const hasResume = Boolean(profile.resumeUrl && profile.resumeUrl !== '#contact');
 
   return (
     <section className="hero section-shell" id="home">
@@ -42,15 +57,31 @@ export default function HeroSection() {
           </div>
 
           <h1 className="hero-main-name">
-            MILAN <br />
+            {firstName.toUpperCase()} <br />
             <span className="gradient-highlight">
-              RAJ<span className="dot-pulse">.</span>
+              {lastName.toUpperCase()}<span className="dot-pulse">.</span>
             </span>
           </h1>
 
           <div className="hero-quote-box">
+            <div className="hero-role-rotator" aria-live="polite">
+              <span className="hero-role-prefix">I&apos;m a</span>
+              <span className="hero-role-slot">
+                <AnimatePresence mode="wait">
+                  <motion.span
+                    key={roles[roleIdx]}
+                    className="hero-role-animated"
+                    initial={{ opacity: 0, y: 18, filter: 'blur(6px)' }}
+                    animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                    exit={{ opacity: 0, y: -18, filter: 'blur(6px)' }}
+                    transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    {roles[roleIdx]}
+                  </motion.span>
+                </AnimatePresence>
+              </span>
+            </div>
             <p className="hero-tagline-quote">"{profile.title}"</p>
-            <p className="hero-roles-banner">{profile.roleString}</p>
           </div>
 
           {/* Call to Actions */}
@@ -61,8 +92,11 @@ export default function HeroSection() {
             </a>
 
             <a
-              href="#contact"
+              href={profile.resumeUrl || '#contact'}
               className="button button-secondary"
+              target={hasResume ? '_blank' : undefined}
+              rel={hasResume ? 'noopener noreferrer' : undefined}
+              download={hasResume ? 'Milan_Raj_Resume.pdf' : undefined}
             >
               <FileText size={16} />
               <span>DOWNLOAD RESUME</span>
@@ -77,7 +111,7 @@ export default function HeroSection() {
             <span className="hud-label">INTERACTIVE 3D AVATAR</span>
             <span className="hud-spec">HEADSET / DEV BADGE / ACTIVE TRACKING</span>
           </div>
-          <span className="hud-code">SYS.MR — 001</span>
+          <span className="hud-code">SYS.{profile.initials || 'MR'} — 001</span>
         </div>
       </div>
 
@@ -91,9 +125,9 @@ export default function HeroSection() {
         </a>
 
         <div className="hero-geo">
-          <span>31.3260° N, 75.5762° E</span>
+          <span>{profile.geoCoords || '31.3260° N, 75.5762° E'}</span>
           <span className="geo-divider">/</span>
-          <span>PUNJAB, INDIA</span>
+          <span>{profile.geoLabel || 'PUNJAB, INDIA'}</span>
         </div>
       </div>
     </section>
