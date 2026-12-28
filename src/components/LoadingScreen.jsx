@@ -1,96 +1,21 @@
-import React, { useEffect, useState, useMemo, useRef } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { Sparkles, Cpu, Layers, CheckCircle2, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext.jsx';
-
-const LOADING_PHASES = [
-  { text: 'CALIBRATING CINEMATIC 3D ENGINE', icon: Layers },
-  { text: 'RENDERING 3D AVATAR & LIQUID GLASS', icon: Sparkles },
-  { text: 'SYNTHESIZING AI & CREATIVE WORKSPACE', icon: Cpu },
-  { text: 'SYSTEM READY — WELCOME TO MY UNIVERSE', icon: CheckCircle2 },
-];
-
-const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*<>[]{}';
-
-function TridentEmbers() {
-  const embers = useMemo(
-    () =>
-      Array.from({ length: 24 }, (_, idx) => ({
-        id: idx,
-        left: `${6 + (idx * 3.9 + ((idx * 17) % 9))}%`,
-        size: 2 + (idx % 4),
-        duration: 3.4 + (idx % 5) * 0.85,
-        delay: (idx % 8) * 0.42,
-        drift: idx % 2 === 0 ? 18 : -18,
-        isWhite: idx % 3 === 0,
-      })),
-    []
-  );
-
-  return (
-    <div className="trident-embers-layer" aria-hidden="true">
-      {embers.map((e) => (
-        <span
-          key={e.id}
-          className={`trident-ember ${e.isWhite ? 'ember-white' : 'ember-red'}`}
-          style={{
-            left: e.left,
-            width: `${e.size}px`,
-            height: `${e.size}px`,
-            '--ember-duration': `${e.duration}s`,
-            '--ember-delay': `${e.delay}s`,
-            '--ember-drift': `${e.drift}px`,
-          }}
-        />
-      ))}
-    </div>
-  );
-}
-
-function EntrancePhoto({ progress, avatarUrl, altText }) {
-  const opacity = Math.min(0.4 + (progress / 100) * 0.6, 1);
-  const blur = Math.max(0, 8 - (progress / 100) * 8);
-  const scale = 0.92 + (progress / 100) * 0.08;
-  const glowIntensity = 0.45 + (progress / 100) * 0.55;
-
-  return (
-    <motion.div
-      className="trident-emblem-wrap"
-      initial={{ opacity: 0, scale: 0.82, y: 12 }}
-      animate={{ opacity: 1, scale: 1, y: 0 }}
-      transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-      style={{ '--trident-glow': glowIntensity }}
-    >
-      <div className="loader-avatar-ring-outer" />
-      <div className="loader-avatar-ring-inner" />
-      <div className="trident-aura" />
-      <img
-        src={avatarUrl || '/milan-avatar-editorial.png'}
-        alt={altText || 'Milan Raj'}
-        className="loader-avatar-pic loader-entrance-photo"
-        style={{
-          opacity,
-          filter: `blur(${blur}px) drop-shadow(0 0 24px rgba(220, 38, 38, 0.55))`,
-          transform: `scale(${scale})`,
-        }}
-      />
-    </motion.div>
-  );
-}
 
 export default function LoadingScreen({ onComplete }) {
   const { data } = usePortfolio();
   const loader = data.loader || {};
-  const targetName = (loader.name || data.profile?.name || 'MILAN RAJ').toUpperCase();
+
+  const topLeftLabel = loader.topLeftLabel || 'AI / FULL-STACK DEVELOPER';
+  const yearLabel = loader.yearLabel || String(new Date().getFullYear());
   const welcomeText = loader.welcomeText || 'स्वागत है';
-  const badgeText = loader.badge || `PORTFOLIO EXPERIENCE ${new Date().getFullYear()}`;
-  const subtitleText = loader.subtitle || 'AI Engineer & Creative Full-Stack Developer';
+  const signatureName = loader.name || data.profile?.name || 'Milan Raj';
   const enterLabel = loader.enterLabel || 'ENTER';
-  const avatarUrl = loader.avatarUrl || '/milan-avatar-editorial.png';
+  const mascotUrl = loader.avatarUrl || '/milan-mascot-head.png';
 
   const [progress, setProgress] = useState(0);
-  const [phaseIdx, setPhaseIdx] = useState(0);
-  const [shuffledName, setShuffledName] = useState(targetName.replace(/[^\s]/g, '-'));
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const completedRef = useRef(false);
 
   const finishLoading = () => {
@@ -99,72 +24,45 @@ export default function LoadingScreen({ onComplete }) {
     onComplete?.();
   };
 
-  useEffect(() => {
-    let iteration = 0;
-    const totalIterations = 28;
-
-    const shuffleInterval = setInterval(() => {
-      iteration++;
-      const resolvedCount = Math.floor((iteration / totalIterations) * targetName.length);
-
-      const nextScramble = targetName.split('')
-        .map((char, index) => {
-          if (char === ' ') return ' ';
-          if (index < resolvedCount) return targetName[index];
-          return SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
-        })
-        .join('');
-
-      setShuffledName(nextScramble);
-
-      if (iteration >= totalIterations) {
-        setShuffledName(targetName);
-        clearInterval(shuffleInterval);
-      }
-    }, 85);
-
-    return () => clearInterval(shuffleInterval);
-  }, [targetName]);
-
+  // Smooth loading progress 0 -> 100
   useEffect(() => {
     const interval = setInterval(() => {
       setProgress((prev) => {
         if (prev >= 100) {
           clearInterval(interval);
-          setTimeout(finishLoading, 550);
+          setTimeout(finishLoading, 650);
           return 100;
         }
         const step = Math.random() > 0.35 ? 3 : 4;
-        const next = Math.min(prev + step, 100);
-
-        if (next < 28) setPhaseIdx(0);
-        else if (next < 60) setPhaseIdx(1);
-        else if (next < 90) setPhaseIdx(2);
-        else setPhaseIdx(3);
-
-        return next;
+        return Math.min(prev + step, 100);
       });
-    }, 70);
+    }, 78);
 
     return () => clearInterval(interval);
   }, []);
 
-  const CurrentIcon = LOADING_PHASES[phaseIdx].icon;
+  // Subtle interactive tilt for the mascot head inside PORTFOLIO
+  const handleMouseMove = (e) => {
+    const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+    const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+    setTilt({ x: nx * 10, y: ny * 8 });
+  };
 
   return (
     <motion.div
-      className="cinematic-loader-wrap split-curtain-loader"
+      className="cinematic-loader-wrap split-curtain-loader portfolio-sketch-loader"
+      onMouseMove={handleMouseMove}
       initial={{ opacity: 1 }}
       exit={{ opacity: 1, transition: { duration: 0.95 } }}
     >
-      {/* Split Curtain Panels with Glowing Red Seam */}
+      {/* Split-curtain panels parting cleanly into the dark 3D Hero */}
       <motion.div
-        className="curtain-panel curtain-panel-left"
+        className="curtain-panel curtain-panel-left sketch-curtain-panel"
         initial={{ x: '0%' }}
         exit={{ x: '-100%', transition: { duration: 0.85, ease: [0.76, 0, 0.24, 1], delay: 0.08 } }}
       />
       <motion.div
-        className="curtain-panel curtain-panel-right"
+        className="curtain-panel curtain-panel-right sketch-curtain-panel"
         initial={{ x: '0%' }}
         exit={{ x: '100%', transition: { duration: 0.85, ease: [0.76, 0, 0.24, 1], delay: 0.08 } }}
       />
@@ -174,75 +72,143 @@ export default function LoadingScreen({ onComplete }) {
         exit={{ scaleY: 1, opacity: [0, 1, 0], transition: { duration: 0.55, ease: 'easeOut' } }}
       />
 
+      {/* Full editorial graph-paper starting stage */}
       <motion.div
-        className="curtain-content-stage"
+        className="sketch-stage"
         initial={{ opacity: 1, scale: 1 }}
-        exit={{ opacity: 0, scale: 0.94, filter: 'blur(8px)', transition: { duration: 0.35 } }}
+        exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.3 } }}
       >
-        <div className="loader-ambient-glow" />
-        <div className="loader-ambient-glow-secondary" />
-        <div className="loader-ambient-glow-gold" />
-
-        {/* Rising Red & White Ember Particles */}
-        <TridentEmbers />
-
+        {/* Top subtle Devanagari welcome chip */}
         <motion.div
-          className="loader-box"
-          initial={{ opacity: 0, y: 15 }}
+          className="sketch-welcome-chip"
+          lang="hi"
+          initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.55, delay: 0.1 }}
         >
-          <EntrancePhoto progress={progress} avatarUrl={avatarUrl} altText={targetName} />
-
-          <div className="loader-meta">
-            <span className="loader-badge">{badgeText}</span>
-
-            <motion.h1
-              className="loader-hindi-welcome"
-              lang="hi"
-              initial={{ opacity: 0, y: 12, filter: 'blur(6px)' }}
-              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              transition={{ duration: 0.85, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            >
-              {welcomeText}
-            </motion.h1>
-
-            <h2 className="loader-main-title loader-scramble-name loader-name-sub">
-              {shuffledName}
-            </h2>
-            <p className="loader-main-subtitle">{subtitleText}</p>
-          </div>
-
-          <div className="loader-bar-track">
-            <motion.div
-              className="loader-bar-fill loader-bar-fill-trident"
-              style={{ width: `${progress}%` }}
-              transition={{ ease: 'easeOut' }}
-            />
-            <div className="loader-bar-glow" style={{ left: `${Math.max(0, progress - 4)}%` }} />
-          </div>
-
-          <div className="loader-status-row">
-            <span className="loader-status-text">
-              <CurrentIcon size={13} className="loader-icon-pulse" />
-              {LOADING_PHASES[phaseIdx].text}
-            </span>
-            <span className="loader-pct">{progress}%</span>
-          </div>
-
-          <motion.button
-            type="button"
-            className="loader-enter-btn"
-            onClick={finishLoading}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.45 }}
-            aria-label="Enter portfolio now"
-          >
-            <span>{enterLabel}</span>
-            <ArrowRight size={14} />
-          </motion.button>
+          <span className="sketch-welcome-dot" />
+          <span>{welcomeText}</span>
         </motion.div>
+
+        {/* Main PORTF [FACE] LIO Lockup */}
+        <div className="sketch-lockup">
+          {/* Top baseline labels */}
+          <div className="sketch-top-meta">
+            <motion.span
+              initial={{ opacity: 0, x: -18 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.55, delay: 0.25 }}
+            >
+              {topLeftLabel}
+            </motion.span>
+            <motion.span
+              className="sketch-year-label"
+              initial={{ opacity: 0, x: 18 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.55, delay: 0.25 }}
+            >
+              {yearLabel}
+            </motion.span>
+          </div>
+
+          {/* Center Giant Display Wordmark with Mascot replacing the O */}
+          <div className="sketch-wordmark-row">
+            <motion.span
+              className="sketch-big-letters"
+              initial={{ opacity: 0, x: -45 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            >
+              PORTF
+            </motion.span>
+
+            <motion.div
+              className="sketch-mascot-slot"
+              initial={{ opacity: 0, scale: 0.45, rotate: -14 }}
+              animate={{ opacity: 1, scale: 1, rotate: 0 }}
+              transition={{ type: 'spring', stiffness: 260, damping: 18, delay: 0.22 }}
+              style={{
+                transform: `translate3d(${tilt.x}px, ${tilt.y}px, 0) rotate(${tilt.x * 0.45}deg)`
+              }}
+            >
+              <img
+                src={mascotUrl}
+                alt={signatureName}
+                className="sketch-mascot-img"
+              />
+            </motion.div>
+
+            <motion.span
+              className="sketch-big-letters"
+              initial={{ opacity: 0, x: 45 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            >
+              LIO
+            </motion.span>
+          </div>
+
+          {/* Hand-drawn curved arrow + handwritten signature under the mascot */}
+          <div className="sketch-signature-area">
+            <svg
+              className="sketch-arrow-svg"
+              viewBox="0 0 80 76"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <motion.path
+                d="M44 64 C 14 64, 14 34, 24 10"
+                stroke="#dc2626"
+                strokeWidth="2.6"
+                strokeLinecap="round"
+                initial={{ pathLength: 0 }}
+                animate={{ pathLength: 1 }}
+                transition={{ duration: 0.75, delay: 0.65, ease: 'easeOut' }}
+              />
+              <motion.path
+                d="M15 20 L24 9 L33 21"
+                stroke="#dc2626"
+                strokeWidth="2.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                initial={{ pathLength: 0 }}
+                animate={{ pathLength: 1 }}
+                transition={{ duration: 0.35, delay: 1.25, ease: 'easeOut' }}
+              />
+            </svg>
+            <motion.span
+              className="sketch-signature-name"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 1.05 }}
+            >
+              {signatureName}
+            </motion.span>
+          </div>
+        </div>
+
+        {/* Sleek bottom loading readout + Enter CTA */}
+        <div className="sketch-bottom-bar">
+          <div className="sketch-progress-track">
+            <motion.div
+              className="sketch-progress-fill"
+              style={{ width: `${progress}%` }}
+            />
+          </div>
+          <div className="sketch-bottom-row">
+            <span className="sketch-pct-readout">LOADING EXPERIENCE · {progress}%</span>
+            <button
+              type="button"
+              className="sketch-enter-btn"
+              onClick={finishLoading}
+              aria-label="Enter portfolio"
+            >
+              <span>{enterLabel}</span>
+              <ArrowRight size={14} />
+            </button>
+          </div>
+        </div>
       </motion.div>
     </motion.div>
   );

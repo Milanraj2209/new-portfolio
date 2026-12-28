@@ -1,11 +1,13 @@
 export const portfolioData = {
   loader: {
     badge: 'PORTFOLIO EXPERIENCE 2026',
+    topLeftLabel: 'AI / FULL-STACK DEVELOPER',
+    yearLabel: '2026',
     welcomeText: 'स्वागत है',
-    name: 'MILAN RAJ',
+    name: 'Milan Raj',
     subtitle: 'AI Engineer & Creative Full-Stack Developer',
     enterLabel: 'ENTER',
-    avatarUrl: '/milan-avatar-editorial.png'
+    avatarUrl: '/milan-mascot-head.png'
   },
 
   profile: {

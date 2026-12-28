@@ -3,9 +3,9 @@ import { portfolioData as defaultData } from '../data/portfolioData.js';
 
 const PortfolioContext = createContext(null);
 
-const STORAGE_KEY = 'milan_portfolio_cms_data_v6';
+const STORAGE_KEY = 'milan_portfolio_cms_data_v7';
 const AUTH_KEY = 'milan_portfolio_admin_auth';
-const THEME_KEY = 'milan_portfolio_theme';
+const THEME_KEY = 'milan_portfolio_theme_v2';
 
 export function mergeWithDefaults(parsed = {}) {
   return {
@@ -83,7 +83,7 @@ export function PortfolioProvider({ children }) {
     } catch (e) {
       // ignore storage errors
     }
-    return 'dark';
+    return 'light';
   });
 
   useEffect(() => {
@@ -95,7 +95,7 @@ export function PortfolioProvider({ children }) {
     }
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'light' ? '#fafafa' : '#050505');
+      metaTheme.setAttribute('content', theme === 'light' ? '#efefef' : '#050505');
     }
   }, [theme]);
 

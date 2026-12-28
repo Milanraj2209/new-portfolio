@@ -105,7 +105,7 @@ export default function CharacterModel({ mousePosition, isLight = false }) {
         <mesh position={[0, -height / 2 + 0.16, 0.03]}>
           <planeGeometry args={[width * 1.15, 0.44]} />
           <meshBasicMaterial
-            color={isLight ? '#fafafa' : '#050505'}
+            color={isLight ? '#efefef' : '#050505'}
             alphaMap={fadeTexture}
             transparent
             opacity={1}
