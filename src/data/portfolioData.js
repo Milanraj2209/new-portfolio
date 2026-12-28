@@ -4,7 +4,8 @@ export const portfolioData = {
     welcomeText: 'स्वागत है',
     name: 'MILAN RAJ',
     subtitle: 'AI Engineer & Creative Full-Stack Developer',
-    enterLabel: 'ENTER'
+    enterLabel: 'ENTER',
+    avatarUrl: '/milan-avatar-editorial.png'
   },
 
   profile: {
@@ -249,6 +250,14 @@ export const portfolioData = {
       ]
     }
   ],
+
+  editorialBanner: {
+    yearText: '2026',
+    nameText: 'MILAN RAJ',
+    imageUrl: '/milan-sticker-cutout.png',
+    speedSeconds: 10,
+    direction: 'ltr' // 'ltr' (left -> right) or 'rtl' (right -> left)
+  },
 
   hobbies: {
     heading: 'My Hobbies',

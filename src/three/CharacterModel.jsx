@@ -1,17 +1,17 @@
-import React, { useRef } from 'react';
+import React, { useRef, useMemo } from 'react';
 import { useFrame, useLoader } from '@react-three/fiber';
 import * as THREE from 'three';
 
 /**
- * Photorealistic 3D Parallax Milan Raj cutout with dynamic 3D depth,
- * lighting interaction, mouse-reactive tilt, and ground shadows.
+ * Clean, balanced 3D Parallax portrait cutout of Milan Raj positioned
+ * neatly on the right side of the Hero with ample headroom below the navbar,
+ * subtle studio halo glow, soft bottom fade, and smooth cursor depth tilt.
  */
 export default function CharacterModel({ mousePosition, isLight = false }) {
-  const meshRef = useRef();
-  const shadowRef = useRef();
+  const groupRef = useRef();
+  const haloRef = useRef();
 
-  // Load high-res cutout texture of Milan
-  const texture = useLoader(THREE.TextureLoader, '/milan-3d-avatar-exact.png');
+  const texture = useLoader(THREE.TextureLoader, '/milan-sticker-cutout.png');
 
   if (texture) {
     texture.minFilter = THREE.LinearFilter;
@@ -19,81 +19,100 @@ export default function CharacterModel({ mousePosition, isLight = false }) {
     texture.generateMipmaps = false;
   }
 
+  // Smooth vertical alpha fade texture so waist edge melts seamlessly into the hero background
+  const fadeTexture = useMemo(() => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 4;
+    canvas.height = 128;
+    const ctx = canvas.getContext('2d');
+    const grad = ctx.createLinearGradient(0, 0, 0, 128);
+    grad.addColorStop(0, '#000000');
+    grad.addColorStop(1, '#ffffff');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 4, 128);
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.needsUpdate = true;
+    return tex;
+  }, []);
+
   useFrame(({ clock, pointer }) => {
     const t = clock.getElapsedTime();
     const mx = mousePosition?.x ?? pointer.x;
     const my = mousePosition?.y ?? pointer.y;
 
-    if (meshRef.current) {
-      // Gentle natural breathing / floating motion
-      meshRef.current.position.y = 0.05 + Math.sin(t * 1.6) * 0.03;
-      meshRef.current.position.x = 0.05 + Math.sin(t * 0.8) * 0.015;
-
-      // Realistic 3D tilt towards cursor position
-      meshRef.current.rotation.y = THREE.MathUtils.lerp(
-        meshRef.current.rotation.y,
-        mx * 0.28,
-        0.06
+    if (groupRef.current) {
+      groupRef.current.position.y = Math.sin(t * 1.35) * 0.032;
+      groupRef.current.rotation.y = THREE.MathUtils.lerp(
+        groupRef.current.rotation.y,
+        mx * 0.2,
+        0.055
       );
-      meshRef.current.rotation.x = THREE.MathUtils.lerp(
-        meshRef.current.rotation.x,
-        -my * 0.12,
-        0.06
-      );
-      meshRef.current.rotation.z = THREE.MathUtils.lerp(
-        meshRef.current.rotation.z,
-        -mx * 0.03,
-        0.05
+      groupRef.current.rotation.x = THREE.MathUtils.lerp(
+        groupRef.current.rotation.x,
+        -my * 0.08,
+        0.055
       );
     }
 
-    if (shadowRef.current) {
-      const s = 1.0 + Math.sin(t * 1.6) * 0.05;
-      shadowRef.current.scale.set(1.4 * s, 0.45 * s, 1);
+    if (haloRef.current) {
+      const s = 1 + Math.sin(t * 1.8) * 0.035;
+      haloRef.current.scale.set(s, s, 1);
     }
   });
 
-  // Aspect ratio based on original image dimensions (width: 445, height: 1438 -> h/w ~ 3.23)
-  const planeWidth = 1.08;
-  const planeHeight = planeWidth * (1438 / 445); // ~ 3.49 units
+  // Clean portrait height keeping generous clearance below the top navbar
+  const height = 2.02;
+  const width = height * (690 / 906);
 
   return (
-    <group position={[0.05, -0.15, 0]}>
-      {/* 3D Realistic Character Cutout with Parallax */}
-      <mesh ref={meshRef} position={[0, 0, 0]}>
-        <planeGeometry args={[planeWidth, planeHeight, 32, 32]} />
-        <meshBasicMaterial
-          map={texture}
-          transparent
-          alphaTest={0.05}
-          side={THREE.DoubleSide}
-          toneMapped={false}
-        />
-      </mesh>
+    <group position={[0.92, -0.34, 0]}>
+      <group ref={groupRef}>
+        {/* Subtle studio crimson rim halo behind shoulders */}
+        <mesh ref={haloRef} position={[0, 0.08, -0.18]}>
+          <circleGeometry args={[1.05, 64]} />
+          <meshBasicMaterial
+            color="#dc2626"
+            transparent
+            opacity={isLight ? 0.1 : 0.18}
+            depthWrite={false}
+          />
+        </mesh>
 
-      {/* Ground Contact Shadow */}
-      <mesh
-        ref={shadowRef}
-        position={[0, -1.72, 0]}
-        rotation={[-Math.PI / 2, 0, 0]}
-      >
-        <planeGeometry args={[1.35, 0.48]} />
-        <meshBasicMaterial
-          color="#000000"
-          transparent
-          opacity={isLight ? 0.2 : 0.7}
-        />
-      </mesh>
+        {/* Crisp thin concentric outer studio ring */}
+        <mesh position={[0, 0.08, -0.16]}>
+          <ringGeometry args={[1.04, 1.056, 80]} />
+          <meshBasicMaterial
+            color={isLight ? '#0a0a0a' : '#ef4444'}
+            transparent
+            opacity={isLight ? 0.2 : 0.42}
+            depthWrite={false}
+          />
+        </mesh>
 
-      {/* Cyber Neon Ground Pedestal Rings */}
-      <mesh position={[0, -1.73, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <ringGeometry args={[0.55, 0.59, 64]} />
-        <meshBasicMaterial color="#dc2626" transparent opacity={isLight ? 0.65 : 0.45} />
-      </mesh>
-      <mesh position={[0, -1.73, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <ringGeometry args={[0.82, 0.86, 64]} />
-        <meshBasicMaterial color={isLight ? '#0a0a0a' : '#ffffff'} transparent opacity={isLight ? 0.28 : 0.35} />
-      </mesh>
+        {/* Clean Transparent Red-Outlined Portrait Cutout */}
+        <mesh position={[0, 0, 0.02]}>
+          <planeGeometry args={[width, height]} />
+          <meshBasicMaterial
+            map={texture}
+            transparent
+            alphaTest={0.05}
+            side={THREE.DoubleSide}
+            toneMapped={false}
+          />
+        </mesh>
+
+        {/* Smooth vertical gradient fade so waist melts cleanly into background */}
+        <mesh position={[0, -height / 2 + 0.16, 0.03]}>
+          <planeGeometry args={[width * 1.15, 0.44]} />
+          <meshBasicMaterial
+            color={isLight ? '#fafafa' : '#050505'}
+            alphaMap={fadeTexture}
+            transparent
+            opacity={1}
+            depthWrite={false}
+          />
+        </mesh>
+      </group>
     </group>
   );
 }

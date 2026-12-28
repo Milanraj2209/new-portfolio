@@ -2654,6 +2654,17 @@ html.theme-instant-switch *::after {
   justify-content: center;
 }
 
+.loader-entrance-photo {
+  position: relative;
+  z-index: 2;
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  border: 2.5px solid rgba(239, 68, 68, 0.85);
+}
+
 .trident-aura {
   position: absolute;
   inset: 14px;
@@ -3656,72 +3667,103 @@ html.theme-instant-switch *::after {
 
 .hobbies-tree-stage {
   position: relative;
-  max-width: 1080px;
-  min-height: 440px;
+  max-width: 1240px;
+  height: 520px;
   margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
+}
+
+.hobbies-arc-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hobbies-arc-path {
+  stroke: rgba(239, 68, 68, 0.28);
+  stroke-width: 1.25;
+  stroke-dasharray: 4 6;
+}
+[data-theme="light"] .hobbies-arc-path {
+  stroke: rgba(220, 38, 38, 0.34);
 }
 
 .hobbies-fractal-canvas {
   position: absolute;
   left: 50%;
-  bottom: 0;
+  bottom: 42px;
   transform: translateX(-50%);
-  width: min(680px, 92%);
+  width: min(500px, 44%);
   height: 410px;
   pointer-events: none;
   z-index: 1;
 }
 
 .hobbies-column {
-  position: relative;
-  z-index: 2;
   list-style: none;
   padding: 0;
   margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 26px;
-  flex: 1;
-}
-
-.hobbies-left {
-  align-items: flex-end;
-  text-align: right;
-}
-
-.hobbies-right {
-  align-items: flex-start;
-  text-align: left;
 }
 
 .hobby-arch-item {
+  position: absolute;
+  left: var(--arc-left);
+  top: var(--arc-top);
   cursor: pointer;
-  transition: transform 0.25s ease, color 0.25s ease;
+  z-index: 3;
+  white-space: nowrap;
+}
+
+.hobby-arc-left {
+  transform: translate(-100%, -50%) !important;
+  text-align: right;
+  padding-right: 14px;
+}
+
+.hobby-arc-right {
+  transform: translate(0%, -50%) !important;
+  text-align: left;
+  padding-left: 14px;
 }
 
 .hobby-arch-item span {
-  display: inline-block;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-family: var(--font-main);
-  font-size: clamp(0.9rem, 1.45vw, 1.06rem);
+  font-size: clamp(0.8rem, 1.12vw, 0.94rem);
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.88);
-  padding: 4px 12px;
+  color: rgba(255, 255, 255, 0.9);
+  padding: 6px 14px;
   border-radius: 999px;
-  border: 1px solid transparent;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(10, 10, 12, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   transition: all 0.25s ease;
+}
+
+.hobby-arc-left span::after,
+.hobby-arc-right span::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.85);
+  flex-shrink: 0;
 }
 
 .hobby-arch-item.is-hovered span,
 .hobby-arch-item:hover span {
   color: #ef4444;
-  border-color: rgba(239, 68, 68, 0.35);
-  background: rgba(220, 38, 38, 0.1);
-  text-shadow: 0 0 16px rgba(239, 68, 68, 0.55);
-  transform: scale(1.06);
+  border-color: rgba(239, 68, 68, 0.5);
+  background: rgba(220, 38, 38, 0.14);
+  box-shadow: 0 0 22px rgba(220, 38, 38, 0.28);
+  transform: scale(1.05);
 }
 
 /* Light mode support */
@@ -3744,50 +3786,253 @@ html.theme-instant-switch *::after {
 }
 [data-theme="light"] .hobby-arch-item span {
   color: #18181b;
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(10, 10, 10, 0.12);
 }
 [data-theme="light"] .hobby-arch-item.is-hovered span,
 [data-theme="light"] .hobby-arch-item:hover span {
   color: #dc2626;
   background: rgba(220, 38, 38, 0.08);
-  text-shadow: none;
+  box-shadow: 0 6px 18px rgba(220, 38, 38, 0.14);
 }
 
-/* Mobile responsive layout */
-@media (max-width: 768px) {
+/* Mobile / tablet responsive layout */
+@media (max-width: 1024px) {
   .hobbies-tree-stage {
+    height: auto;
+    min-height: 460px;
+    padding-bottom: 260px;
+    display: flex;
     flex-direction: column;
-    min-height: 500px;
-    padding-bottom: 220px;
-    gap: 12px;
+    gap: 10px;
+  }
+  .hobbies-arc-svg {
+    display: none;
   }
   .hobbies-column {
-    width: 100%;
-    flex-direction: row;
+    display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 10px;
-  }
-  .hobbies-left,
-  .hobbies-right {
-    align-items: center;
-    text-align: center;
+    position: relative;
+    z-index: 3;
   }
   .hobby-arch-item {
-    padding-left: 0 !important;
-    padding-right: 0 !important;
+    position: static;
+    transform: none !important;
+    padding: 0 !important;
   }
   .hobby-arch-item span {
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     padding: 6px 12px;
-    border-color: rgba(255, 255, 255, 0.12);
-    background: rgba(255, 255, 255, 0.04);
-  }
-  [data-theme="light"] .hobby-arch-item span {
-    border-color: rgba(10, 10, 10, 0.12);
-    background: rgba(10, 10, 10, 0.03);
   }
   .hobbies-fractal-canvas {
+    bottom: 0;
     width: 100%;
-    height: 230px;
+    height: 250px;
   }
+}
+
+/* =====================================================================
+   LIVE ANIMATED EDITORIAL TORN-PAPER BANNER (MOVING 2026 MILAN RAJ)
+   ===================================================================== */
+.editorial-live-banner {
+  position: relative;
+  width: 100%;
+  min-height: 520px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 2;
+  background: #f3f3f4;
+  border-top: 1px solid rgba(239, 68, 68, 0.35);
+  border-bottom: 1px solid rgba(239, 68, 68, 0.35);
+}
+
+/* Crisp graph-paper grid filling 100% width with zero gap */
+.editorial-graph-bg {
+  position: absolute;
+  inset: 0;
+  background-color: #f4f4f5;
+  background-image:
+    linear-gradient(rgba(10, 10, 10, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(10, 10, 10, 0.09) 1px, transparent 1px);
+  background-size: 38px 38px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Torn crumpled black paper band spanning full width */
+.editorial-torn-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  z-index: 1;
+}
+
+.torn-edge {
+  width: 100%;
+  height: 52px;
+  display: block;
+}
+.torn-edge-top {
+  margin-bottom: -1px;
+}
+.torn-edge-bottom {
+  margin-top: -1px;
+}
+
+.editorial-black-mid {
+  position: relative;
+  width: 100%;
+  height: 270px;
+  background: #0b0b0d;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.editorial-paper-grain {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 35%, rgba(255, 255, 255, 0.05), transparent 45%),
+    radial-gradient(circle at 80% 70%, rgba(220, 38, 38, 0.14), transparent 50%),
+    repeating-linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 2px,
+      transparent 2px,
+      transparent 9px
+    );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Continuously Moving Giant Tilted White Typography */
+.editorial-moving-marquee {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  transform: rotate(-3.5deg) scale(1.06);
+  overflow: hidden;
+}
+
+.editorial-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: editorialTextGlide 10s linear infinite;
+  will-change: transform;
+}
+
+.editorial-marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 54px;
+  padding-right: 54px;
+}
+
+.editorial-giant-word {
+  font-family: var(--font-display);
+  font-size: clamp(4.6rem, 11vw, 8.8rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: #ffffff;
+  white-space: nowrap;
+  user-select: none;
+  text-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+}
+
+.editorial-giant-word.is-name {
+  color: #ffffff;
+}
+
+.editorial-giant-word.is-year {
+  color: transparent;
+  -webkit-text-stroke: 2.5px #ffffff;
+}
+
+.editorial-starburst {
+  width: clamp(42px, 5vw, 68px);
+  height: clamp(42px, 5vw, 68px);
+  flex-shrink: 0;
+  animation: starburstSpin 12s linear infinite;
+}
+
+@keyframes editorialTextGlide {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes editorialTextGlideRTL {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes starburstSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Foreground Transparent Cutout of Milan Raj with Red Sticker Outline */
+.editorial-cutout-foreground {
+  position: relative;
+  z-index: 3;
+  height: 500px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.editorial-cutout-img {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.55));
+}
+
+@media (max-width: 768px) {
+  .editorial-live-banner {
+    min-height: 360px;
+  }
+  .torn-edge {
+    height: 30px;
+  }
+  .editorial-black-mid {
+    height: 175px;
+  }
+  .editorial-cutout-foreground {
+    height: 340px;
+  }
+  .editorial-marquee-group {
+    gap: 28px;
+    padding-right: 28px;
+  }
+  .editorial-giant-word.is-year {
+    -webkit-text-stroke-width: 1.8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editorial-marquee-track,
+  .editorial-starburst {
+    animation: none !important;
+  }
+}
+
+/* Clean Hero HUD label spacing */
+.avatar-caption-hud .hud-details {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
 }

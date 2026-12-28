@@ -108,8 +108,8 @@ export default function HeroSection() {
         <div className="avatar-caption-hud">
           <div className="hud-line" />
           <div className="hud-details">
-            <span className="hud-label">INTERACTIVE 3D AVATAR</span>
-            <span className="hud-spec">HEADSET / DEV BADGE / ACTIVE TRACKING</span>
+            <span className="hud-label">INTERACTIVE 3D PORTRAIT</span>
+            <span className="hud-spec">CURSOR PARALLAX / REAL-TIME LIGHTING</span>
           </div>
           <span className="hud-code">SYS.{profile.initials || 'MR'} — 001</span>
         </div>

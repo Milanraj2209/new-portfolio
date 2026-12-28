@@ -10,6 +10,7 @@ import ScrollBackdropText from './components/ScrollBackdropText.jsx';
 import SmoothScroll from './components/SmoothScroll.jsx';
 import MotionEffects from './components/MotionEffects.jsx';
 import TechMarquee from './components/TechMarquee.jsx';
+import ProfileBanner from './components/ProfileBanner.jsx';
 import Navbar from './components/Navbar.jsx';
 import AdminModal from './components/AdminModal.jsx';
 import HeroSection from './sections/HeroSection.jsx';
@@ -48,6 +49,7 @@ export default function App() {
 
         <main>
           <HeroSection />
+          <ProfileBanner />
           <TechMarquee />
           <AboutSection />
           <SkillsSection />

@@ -306,6 +306,13 @@ export default function AdminModal() {
     }));
   };
 
+  const updateBanner = (field, val) => {
+    setFormData((prev) => ({
+      ...prev,
+      editorialBanner: { ...prev.editorialBanner, [field]: val }
+    }));
+  };
+
   const updateHobbies = (field, val) => {
     setFormData((prev) => ({
       ...prev,
@@ -444,6 +451,12 @@ export default function AdminModal() {
                 <Sparkles size={14} /> HERO & BIO
               </button>
               <button
+                className={`admin-tab-item ${activeTab === 'banner' ? 'active' : ''}`}
+                onClick={() => setActiveTab('banner')}
+              >
+                <Sparkles size={14} /> BANNER
+              </button>
+              <button
                 className={`admin-tab-item ${activeTab === 'marquee' ? 'active' : ''}`}
                 onClick={() => setActiveTab('marquee')}
               >
@@ -533,6 +546,14 @@ export default function AdminModal() {
                         type="text"
                         value={formData.loader?.subtitle || ''}
                         onChange={(e) => updateLoader('subtitle', e.target.value)}
+                      />
+                    </div>
+                    <div className="form-group-full">
+                      <label>Entrance Photo Path / URL</label>
+                      <input
+                        type="text"
+                        value={formData.loader?.avatarUrl || ''}
+                        onChange={(e) => updateLoader('avatarUrl', e.target.value)}
                       />
                     </div>
                   </div>
@@ -744,6 +765,64 @@ export default function AdminModal() {
                           </div>
                         </div>
                       ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* TAB: EDITORIAL MOVING BANNER */}
+              {activeTab === 'banner' && (
+                <div className="admin-project-editor-card">
+                  <div className="proj-card-top">
+                    <span className="proj-idx">MOVING EDITORIAL PROFILE BANNER</span>
+                  </div>
+                  <div className="admin-form-grid">
+                    <div className="form-group-half">
+                      <label>Outlined Text (e.g. 2026)</label>
+                      <input
+                        type="text"
+                        value={formData.editorialBanner?.yearText || ''}
+                        onChange={(e) => updateBanner('yearText', e.target.value)}
+                      />
+                    </div>
+                    <div className="form-group-half">
+                      <label>Bold Name Text (e.g. MILAN RAJ)</label>
+                      <input
+                        type="text"
+                        value={formData.editorialBanner?.nameText || ''}
+                        onChange={(e) => updateBanner('nameText', e.target.value)}
+                      />
+                    </div>
+                    <div className="form-group-half">
+                      <label>Scroll Speed (seconds — lower = faster)</label>
+                      <input
+                        type="number"
+                        min="3"
+                        max="40"
+                        value={formData.editorialBanner?.speedSeconds ?? 10}
+                        onChange={(e) =>
+                          updateBanner('speedSeconds', parseInt(e.target.value, 10) || 10)
+                        }
+                      />
+                    </div>
+                    <div className="form-group-half">
+                      <label>Scroll Direction</label>
+                      <select
+                        className="admin-select"
+                        value={formData.editorialBanner?.direction || 'ltr'}
+                        onChange={(e) => updateBanner('direction', e.target.value)}
+                      >
+                        <option value="ltr">Left → Right</option>
+                        <option value="rtl">Right → Left</option>
+                      </select>
+                    </div>
+                    <div className="form-group-full">
+                      <label>Cutout Image Path / URL</label>
+                      <input
+                        type="text"
+                        value={formData.editorialBanner?.imageUrl || ''}
+                        onChange={(e) => updateBanner('imageUrl', e.target.value)}
+                      />
                     </div>
                   </div>
                 </div>

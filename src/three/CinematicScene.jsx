@@ -34,15 +34,15 @@ function FloatingTechOrbs({ isLight }) {
 
   useFrame(({ clock }) => {
     if (groupRef.current) {
-      groupRef.current.rotation.y = clock.getElapsedTime() * 0.15;
+      groupRef.current.rotation.y = clock.getElapsedTime() * 0.12;
     }
   });
 
   return (
-    <group ref={groupRef} position={[0, 0, 0]}>
-      <Float speed={2} rotationIntensity={0.8} floatIntensity={0.5}>
-        <mesh position={[-2.2, 0.8, -0.6]}>
-          <octahedronGeometry args={[0.22, 0]} />
+    <group ref={groupRef} position={[0.92, 0.05, -1.6]}>
+      <Float speed={2} rotationIntensity={0.7} floatIntensity={0.4}>
+        <mesh position={[-2.1, 0.9, -0.4]}>
+          <octahedronGeometry args={[0.16, 0]} />
           <meshStandardMaterial
             color={isLight ? '#0a0a0a' : '#ffffff'}
             emissive="#dc2626"
@@ -54,9 +54,9 @@ function FloatingTechOrbs({ isLight }) {
         </mesh>
       </Float>
 
-      <Float speed={2.5} rotationIntensity={1} floatIntensity={0.6}>
-        <mesh position={[2.2, 0.9, -0.4]}>
-          <torusGeometry args={[0.24, 0.08, 16, 32]} />
+      <Float speed={2.4} rotationIntensity={0.9} floatIntensity={0.45}>
+        <mesh position={[2.0, 0.75, -0.5]}>
+          <torusGeometry args={[0.18, 0.055, 16, 32]} />
           <meshStandardMaterial
             color="#dc2626"
             emissive="#991b1b"
@@ -67,28 +67,15 @@ function FloatingTechOrbs({ isLight }) {
         </mesh>
       </Float>
 
-      <Float speed={1.8} rotationIntensity={0.9} floatIntensity={0.4}>
-        <mesh position={[-1.8, -0.9, 0.5]}>
-          <icosahedronGeometry args={[0.2, 0]} />
+      <Float speed={1.8} rotationIntensity={0.8} floatIntensity={0.35}>
+        <mesh position={[1.7, -0.95, -0.3]}>
+          <icosahedronGeometry args={[0.14, 0]} />
           <meshStandardMaterial
             color={isLight ? '#b91c1c' : '#ef4444'}
             emissive={isLight ? '#7f1d1d' : '#b91c1c'}
             emissiveIntensity={isLight ? 0.35 : 0.7}
             roughness={0.25}
             metalness={0.75}
-          />
-        </mesh>
-      </Float>
-
-      <Float speed={2.2} rotationIntensity={0.7} floatIntensity={0.5}>
-        <mesh position={[1.9, -0.85, 0.6]}>
-          <octahedronGeometry args={[0.18, 0]} />
-          <meshStandardMaterial
-            color={isLight ? '#27272a' : '#f4f4f5'}
-            emissive={isLight ? '#dc2626' : '#7f1d1d'}
-            emissiveIntensity={isLight ? 0.3 : 0.55}
-            roughness={0.2}
-            metalness={0.85}
           />
         </mesh>
       </Float>

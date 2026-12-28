@@ -47,78 +47,33 @@ function TridentEmbers() {
   );
 }
 
-function TridentEmblem({ progress }) {
+function EntrancePhoto({ progress, avatarUrl, altText }) {
+  const opacity = Math.min(0.4 + (progress / 100) * 0.6, 1);
+  const blur = Math.max(0, 8 - (progress / 100) * 8);
+  const scale = 0.92 + (progress / 100) * 0.08;
   const glowIntensity = 0.45 + (progress / 100) * 0.55;
 
   return (
     <motion.div
       className="trident-emblem-wrap"
-      initial={{ opacity: 0, scale: 0.8, y: 12 }}
+      initial={{ opacity: 0, scale: 0.82, y: 12 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
-      transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
       style={{ '--trident-glow': glowIntensity }}
-      aria-hidden="true"
     >
       <div className="loader-avatar-ring-outer" />
       <div className="loader-avatar-ring-inner" />
       <div className="trident-aura" />
-
-      <svg
-        className="trident-svg"
-        viewBox="0 0 120 160"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <defs>
-          <linearGradient id="tridentGrad" x1="60" y1="6" x2="60" y2="152" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#ffffff" />
-            <stop offset="32%" stopColor="#ef4444" />
-            <stop offset="72%" stopColor="#dc2626" />
-            <stop offset="100%" stopColor="#7f1d1d" />
-          </linearGradient>
-          <filter id="tridentSoftGlow" x="-40%" y="-20%" width="180%" height="140%">
-            <feGaussianBlur stdDeviation="2.8" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-        </defs>
-
-        <g filter="url(#tridentSoftGlow)">
-          <motion.path
-            d="M60 6 L68 30 L63 40 L63 146 L60 154 L57 146 L57 40 L52 30 Z"
-            fill="url(#tridentGrad)"
-            initial={{ pathLength: 0, opacity: 0.4 }}
-            animate={{ pathLength: 1, opacity: 1 }}
-            transition={{ duration: 1.1, ease: 'easeOut' }}
-          />
-          <motion.path
-            d="M60 76 C37 76 26 60 28 33 L21 38 L29 14 L38 35 L33 32 C32 54 41 68 60 68"
-            fill="url(#tridentGrad)"
-            stroke="url(#tridentGrad)"
-            strokeWidth="1.2"
-            strokeLinejoin="round"
-            initial={{ opacity: 0, x: -6 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-          />
-          <motion.path
-            d="M60 76 C83 76 94 60 92 33 L99 38 L91 14 L82 35 L87 32 C88 54 79 68 60 68"
-            fill="url(#tridentGrad)"
-            stroke="url(#tridentGrad)"
-            strokeWidth="1.2"
-            strokeLinejoin="round"
-            initial={{ opacity: 0, x: 6 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-          />
-          <rect x="49" y="70" width="22" height="5.5" rx="2.75" fill="url(#tridentGrad)" />
-          <rect x="52" y="80" width="16" height="4" rx="2" fill="url(#tridentGrad)" opacity="0.9" />
-          <circle cx="60" cy="48" r="3" fill="#ffffff" opacity="0.92" />
-          <circle cx="60" cy="112" r="2.6" fill="#fecaca" opacity="0.85" />
-        </g>
-      </svg>
+      <img
+        src={avatarUrl || '/milan-avatar-editorial.png'}
+        alt={altText || 'Milan Raj'}
+        className="loader-avatar-pic loader-entrance-photo"
+        style={{
+          opacity,
+          filter: `blur(${blur}px) drop-shadow(0 0 24px rgba(220, 38, 38, 0.55))`,
+          transform: `scale(${scale})`,
+        }}
+      />
     </motion.div>
   );
 }
@@ -131,6 +86,7 @@ export default function LoadingScreen({ onComplete }) {
   const badgeText = loader.badge || `PORTFOLIO EXPERIENCE ${new Date().getFullYear()}`;
   const subtitleText = loader.subtitle || 'AI Engineer & Creative Full-Stack Developer';
   const enterLabel = loader.enterLabel || 'ENTER';
+  const avatarUrl = loader.avatarUrl || '/milan-avatar-editorial.png';
 
   const [progress, setProgress] = useState(0);
   const [phaseIdx, setPhaseIdx] = useState(0);
@@ -236,7 +192,7 @@ export default function LoadingScreen({ onComplete }) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          <TridentEmblem progress={progress} />
+          <EntrancePhoto progress={progress} avatarUrl={avatarUrl} altText={targetName} />
 
           <div className="loader-meta">
             <span className="loader-badge">{badgeText}</span>
