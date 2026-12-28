@@ -4670,3 +4670,428 @@ html.theme-instant-switch *::after {
 [data-theme="light"] .admin-close-btn:hover {
   color: #dc2626;
 }
+
+/* =====================================================================
+   INTERACTIVE PARTICLE TEXT SECTION (#EFEFEF / #111111 / #DC2626)
+   ===================================================================== */
+.particle-text-section {
+  position: relative;
+  width: 100%;
+  padding: 50px 24px 80px;
+  z-index: 2;
+}
+
+.particle-text-shell {
+  max-width: 1320px;
+  margin: 0 auto;
+  border-radius: 22px;
+  padding: 28px 24px 24px;
+  background: rgba(14, 14, 16, 0.72);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.35);
+}
+[data-theme="light"] .particle-text-shell {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(17, 17, 17, 0.14);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.08);
+}
+
+.particle-text-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.particle-text-caption {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+}
+
+.particle-canvas-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(200px, 28vw, 310px);
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: crosshair;
+  border: 1px dashed rgba(239, 68, 68, 0.28);
+  background: radial-gradient(circle at center, rgba(220, 38, 38, 0.08), transparent 68%);
+}
+[data-theme="light"] .particle-canvas-stage {
+  background-color: #efefef;
+  background-image:
+    linear-gradient(rgba(10, 10, 10, 0.065) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(10, 10, 10, 0.065) 1px, transparent 1px);
+  background-size: 28px 28px;
+  border-color: rgba(17, 17, 17, 0.18);
+}
+
+.particle-text-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.particle-controls-row {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.particle-word-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.particle-word-pill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.particle-word-pill:hover,
+.particle-word-pill.is-active {
+  color: #ffffff;
+  border-color: #dc2626;
+  background: #dc2626;
+}
+[data-theme="light"] .particle-word-pill {
+  border-color: rgba(17, 17, 17, 0.16);
+  background: #efefef;
+  color: #111111;
+}
+[data-theme="light"] .particle-word-pill:hover,
+[data-theme="light"] .particle-word-pill.is-active {
+  color: #ffffff;
+  background: #111111;
+  border-color: #111111;
+}
+
+.particle-burst-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1.5px solid #dc2626;
+  background: #dc2626;
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.particle-burst-btn:hover {
+  background: #111111;
+  border-color: #111111;
+  transform: translateY(-1px);
+}
+
+/* =====================================================================
+   LIQUID GLASS WATER-DROPLET ANIMATION — ALL NAVIGATION BARS
+   Applies real translucent water-droplet speculars, refractive edges,
+   jelly-squish morphing, and tap ripples across Desktop, Mobile,
+   Skills Tabs, and Admin CMS Nav Bars (Light #efefef + Dark #050505).
+   ===================================================================== */
+
+.liquid-svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/* Base crystal water-glass surface */
+.water-glass-bar {
+  position: relative !important;
+  overflow: hidden !important;
+  backdrop-filter: blur(26px) saturate(210%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(210%) !important;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0.06) 52%,
+    rgba(220, 38, 38, 0.07) 100%
+  ) !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.55),
+    inset 0 -1.5px 2px rgba(220, 38, 38, 0.16),
+    inset 0 0 16px rgba(255, 255, 255, 0.08),
+    0 12px 34px rgba(0, 0, 0, 0.32) !important;
+}
+
+/* Light #efefef graph-paper water-glass refraction */
+[data-theme="light"] .water-glass-bar {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.68) 0%,
+    rgba(255, 255, 255, 0.34) 55%,
+    rgba(255, 255, 255, 0.52) 100%
+  ) !important;
+  border: 1px solid rgba(255, 255, 255, 0.92) !important;
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.98),
+    inset 0 -2px 4px rgba(17, 17, 17, 0.06),
+    inset 0 0 12px rgba(220, 38, 38, 0.06),
+    0 10px 28px rgba(0, 0, 0, 0.1),
+    0 0 0 1px rgba(17, 17, 17, 0.08) !important;
+}
+
+/* Sweeping liquid caustic sheen across bar edge */
+.water-glass-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(
+    105deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.32) 45%,
+    rgba(255, 255, 255, 0.08) 54%,
+    transparent 74%
+  );
+  background-size: 260% 100%;
+  animation: waterSheenGlide 7.5s ease-in-out infinite;
+  z-index: 0;
+}
+[data-theme="light"] .water-glass-sheen {
+  background: linear-gradient(
+    105deg,
+    transparent 22%,
+    rgba(255, 255, 255, 0.8) 46%,
+    rgba(239, 68, 68, 0.1) 55%,
+    transparent 74%
+  );
+  background-size: 260% 100%;
+}
+
+@keyframes waterSheenGlide {
+  0%, 100% { background-position: 140% 0; }
+  50% { background-position: -40% 0; }
+}
+
+/* Active sliding WATER DROPLET indicator */
+.water-droplet-pill {
+  position: absolute !important;
+  inset: 0 !important;
+  border-radius: 999px !important;
+  overflow: hidden !important;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(220, 38, 38, 0.24) 68%,
+    rgba(239, 68, 68, 0.36) 100%
+  ) !important;
+  border: 1px solid rgba(255, 255, 255, 0.55) !important;
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.72),
+    inset 0 -3px 5px rgba(220, 38, 38, 0.34),
+    0 6px 18px rgba(220, 38, 38, 0.26) !important;
+  z-index: 1 !important;
+  transform-origin: center center;
+}
+
+[data-theme="light"] .water-droplet-pill {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(255, 241, 242, 0.65) 60%,
+    rgba(220, 38, 38, 0.2) 100%
+  ) !important;
+  border: 1px solid rgba(255, 255, 255, 0.98) !important;
+  box-shadow:
+    inset 0 2.5px 3px rgba(255, 255, 255, 1),
+    inset 0 -3px 6px rgba(220, 38, 38, 0.22),
+    0 6px 16px rgba(0, 0, 0, 0.14),
+    0 0 0 1px rgba(220, 38, 38, 0.28) !important;
+}
+
+/* Crisp dark ink text inside clear light-mode water droplet */
+[data-theme="light"] .liquid-glass-pill .nav-link-item.active,
+[data-theme="light"] .liquid-glass-pill .nav-link-item.active .nav-link-text,
+[data-theme="light"] .mobile-dock-item.active {
+  color: #111111 !important;
+  font-weight: 800;
+}
+
+[data-theme="light"] .mobile-dock-item.active .mobile-dock-icon {
+  color: #dc2626 !important;
+}
+
+/* Water droplet specular crescent highlight + caustic bottom glow */
+.droplet-specular-top {
+  position: absolute;
+  top: 2px;
+  left: 14%;
+  right: 14%;
+  height: 36%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+.droplet-caustic-bottom {
+  position: absolute;
+  bottom: 1px;
+  left: 20%;
+  right: 20%;
+  height: 28%;
+  border-radius: 999px;
+  background: radial-gradient(ellipse at bottom, rgba(239, 68, 68, 0.45), transparent 72%);
+  pointer-events: none;
+}
+
+/* Jelly wobble / stretch animation when sliding between links */
+.water-droplet-pill.is-stretching {
+  animation: dropletSquish 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes dropletSquish {
+  0% { transform: scale(1, 1); }
+  28% { transform: scale(1.18, 0.84); }
+  58% { transform: scale(0.93, 1.09); }
+  82% { transform: scale(1.03, 0.97); }
+  100% { transform: scale(1, 1); }
+}
+
+/* Tap ripple ring inside clicked nav link */
+.droplet-tap-ripple {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  margin-top: -9px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.45);
+  pointer-events: none;
+  z-index: 1;
+  animation: dropletRippleOut 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+[data-theme="light"] .droplet-tap-ripple {
+  border-color: rgba(220, 38, 38, 0.72);
+}
+@keyframes dropletRippleOut {
+  0% { transform: scale(0.4); opacity: 0.9; }
+  100% { transform: scale(3.8); opacity: 0; }
+}
+
+/* Keep right-side capsule text super crisp in light mode */
+[data-theme="light"] .talk-button.water-glass-bar {
+  color: #111111 !important;
+  border-color: rgba(220, 38, 38, 0.4) !important;
+}
+[data-theme="light"] .talk-button.water-glass-bar:hover {
+  background: linear-gradient(180deg, #ef4444, #dc2626) !important;
+  color: #ffffff !important;
+}
+[data-theme="light"] .admin-nav-trigger.water-glass-bar {
+  color: #111111 !important;
+}
+
+/* Apply cohesive water-droplet liquid glass to Skills Filter Bar & Admin Tabs Nav */
+.skills-tabs-wrap {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  backdrop-filter: blur(24px) saturate(200%);
+  -webkit-backdrop-filter: blur(24px) saturate(200%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.42),
+    0 10px 26px rgba(0, 0, 0, 0.25);
+}
+[data-theme="light"] .skills-tabs-wrap {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.38));
+  border-color: rgba(255, 255, 255, 0.94);
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.98),
+    0 8px 22px rgba(0, 0, 0, 0.08),
+    0 0 0 1px rgba(17, 17, 17, 0.08);
+}
+.skills-tabs-wrap .skills-tab-btn {
+  border-color: transparent !important;
+  background: transparent !important;
+}
+[data-theme="light"] .skills-tab-morph-pill {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(220, 38, 38, 0.18)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.98) !important;
+  box-shadow:
+    inset 0 2px 2px #ffffff,
+    inset 0 -2px 5px rgba(220, 38, 38, 0.22),
+    0 4px 12px rgba(0, 0, 0, 0.1) !important;
+}
+[data-theme="light"] .skills-tab-btn.active-tab,
+[data-theme="light"] .skills-tab-btn.active-tab .skills-tab-content-z {
+  color: #111111 !important;
+}
+
+.admin-tabs-nav {
+  backdrop-filter: blur(20px) saturate(190%);
+  -webkit-backdrop-filter: blur(20px) saturate(190%);
+}
+.admin-tab-item.active {
+  backdrop-filter: blur(18px) saturate(200%);
+  -webkit-backdrop-filter: blur(18px) saturate(200%);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.55),
+    0 4px 14px rgba(220, 38, 38, 0.22);
+}
+
+/* Soft magnifying caustic cursor glow inside water-glass bars */
+.water-glass-bar .nav-ambient-glow {
+  background: radial-gradient(
+    130px circle at var(--gx) var(--gy),
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(239, 68, 68, 0.16) 40%,
+    transparent 74%
+  );
+  mix-blend-mode: overlay;
+}
+[data-theme="light"] .water-glass-bar .nav-ambient-glow {
+  mix-blend-mode: normal;
+  background: radial-gradient(
+    120px circle at var(--gx) var(--gy),
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(220, 38, 38, 0.14) 44%,
+    transparent 76%
+  );
+}
+
+/* Scrollbar-clear top edge subtle liquid refraction */
+.floating-nav-header.nav-scrolled {
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .water-glass-sheen,
+  .water-droplet-pill.is-stretching,
+  .droplet-tap-ripple {
+    animation: none !important;
+  }
+}

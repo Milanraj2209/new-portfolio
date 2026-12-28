@@ -285,6 +285,11 @@ export const portfolioData = {
     ]
   },
 
+  particleText: {
+    words: ['MILAN RAJ', 'AI ENGINEER', '3D BUILDER', 'INNOVATOR'],
+    caption: 'Move your cursor to scatter · Click to burst · Morphs automatically'
+  },
+
   footer: {
     motto: 'Engineering intelligent systems, generative AI integrations, and cinematic 3D digital experiences.',
     tagline: 'DESIGNED WITH LIQUID GLASS & 3D WEBGL'

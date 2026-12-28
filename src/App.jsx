@@ -20,6 +20,7 @@ import ProjectsSection from './sections/ProjectsSection.jsx';
 import ExperienceSection from './sections/ExperienceSection.jsx';
 import HobbiesSection from './sections/HobbiesSection.jsx';
 import ContactSection from './sections/ContactSection.jsx';
+import ParticleTextSection from './components/ParticleTextSection.jsx';
 import Footer from './components/Footer.jsx';
 
 export default function App() {
@@ -57,6 +58,7 @@ export default function App() {
           <ExperienceSection />
           <HobbiesSection />
           <ContactSection />
+          <ParticleTextSection />
         </main>
 
         <Footer />

@@ -23,6 +23,14 @@ const NAV_ITEMS = [
   { label: 'CONTACT', short: 'Contact', href: '#contact', id: 'contact', icon: Send }
 ];
 
+// Jelly-like water-droplet spring physics
+const DROPLET_SPRING = {
+  type: 'spring',
+  stiffness: 340,
+  damping: 20,
+  mass: 0.9
+};
+
 export default function Navbar() {
   const { data, theme, toggleTheme, setIsAdminOpen } = usePortfolio();
   const { profile } = data;
@@ -30,12 +38,17 @@ export default function Navbar() {
   const [activeSection, setActiveSection] = useState('home');
   const [dockMinimized, setDockMinimized] = useState(false);
   const [navEngaged, setNavEngaged] = useState(false);
+  const [splashKey, setSplashKey] = useState({ id: null, count: 0 });
+  const [dropletStretch, setDropletStretch] = useState(false);
+
   const desktopPillRef = useRef(null);
+  const mobileDockRef = useRef(null);
   const lastScrollYRef = useRef(0);
   const downDeltaRef = useRef(0);
   const upDeltaRef = useRef(0);
   const programmaticScrollRef = useRef(false);
   const programmaticTimerRef = useRef(null);
+  const stretchTimerRef = useRef(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -43,7 +56,6 @@ export default function Navbar() {
       const delta = scrollY - lastScrollYRef.current;
       setScrolled(scrollY > 40);
 
-      // iOS Safari expand / collapse mobile dock on scroll
       if (!programmaticScrollRef.current) {
         if (scrollY < 50) {
           setDockMinimized(false);
@@ -67,7 +79,12 @@ export default function Navbar() {
       for (let i = NAV_ITEMS.length - 1; i >= 0; i--) {
         const el = document.getElementById(NAV_ITEMS[i].id);
         if (el && viewportCenter >= el.offsetTop) {
-          setActiveSection(NAV_ITEMS[i].id);
+          setActiveSection((prev) => {
+            if (prev !== NAV_ITEMS[i].id) {
+              triggerStretch();
+            }
+            return NAV_ITEMS[i].id;
+          });
           break;
         }
       }
@@ -78,12 +95,17 @@ export default function Navbar() {
     return () => {
       window.removeEventListener('scroll', handleScroll);
       if (programmaticTimerRef.current) clearTimeout(programmaticTimerRef.current);
+      if (stretchTimerRef.current) clearTimeout(stretchTimerRef.current);
     };
   }, []);
 
-  // Cursor-tracking ambient glow inside the Liquid Glass desktop pill
-  const handlePillPointerMove = (e) => {
-    const el = desktopPillRef.current;
+  const triggerStretch = () => {
+    setDropletStretch(true);
+    if (stretchTimerRef.current) clearTimeout(stretchTimerRef.current);
+    stretchTimerRef.current = setTimeout(() => setDropletStretch(false), 380);
+  };
+
+  const trackGlassGlow = (el, e) => {
     if (!el) return;
     const rect = el.getBoundingClientRect();
     const x = ((e.clientX - rect.left) / rect.width) * 100;
@@ -93,15 +115,15 @@ export default function Navbar() {
     el.style.setProperty('--ga', '1');
   };
 
-  const handlePillPointerLeave = () => {
-    const el = desktopPillRef.current;
+  const clearGlassGlow = (el) => {
     if (el) el.style.setProperty('--ga', '0');
-    setNavEngaged(false);
   };
 
   const handleNavClick = (id) => {
     setActiveSection(id);
     setDockMinimized(false);
+    triggerStretch();
+    setSplashKey((prev) => ({ id, count: prev.count + 1 }));
     programmaticScrollRef.current = true;
     if (programmaticTimerRef.current) clearTimeout(programmaticTimerRef.current);
     programmaticTimerRef.current = setTimeout(() => {
@@ -113,12 +135,35 @@ export default function Navbar() {
 
   return (
     <>
+      {/* Hidden SVG Optical Refraction Filter for Water-Droplet Glass Edges */}
+      <svg className="liquid-svg-defs" width="0" height="0" aria-hidden="true">
+        <defs>
+          <filter id="liquid-water-refract" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.015 0.045"
+              numOctaves="2"
+              seed="7"
+              result="noise"
+            />
+            <feGaussianBlur in="noise" stdDeviation="1.4" result="smoothNoise" />
+            <feDisplacementMap
+              in="SourceGraphic"
+              in2="smoothNoise"
+              scale="6"
+              xChannelSelector="R"
+              yChannelSelector="G"
+            />
+          </filter>
+        </defs>
+      </svg>
+
       <header className={`floating-nav-header ${scrolled ? 'nav-scrolled' : ''}`}>
         <div className="nav-container">
-          {/* Left Brand Logo Capsule */}
+          {/* Left Brand Logo Water-Glass Capsule */}
           <a
             href="#home"
-            className="brand-logo liquid-logo-capsule"
+            className="brand-logo liquid-logo-capsule water-glass-bar"
             aria-label={`${profile.name} Home`}
             onClick={() => handleNavClick('home')}
           >
@@ -133,18 +178,24 @@ export default function Navbar() {
             </div>
           </a>
 
-          {/* Center Desktop Liquid Glass Dock with Cursor Glow & Sliding Indicator */}
+          {/* Center Desktop Liquid Glass Water-Droplet Navigation Bar */}
           <nav
             ref={desktopPillRef}
-            className={`desktop-nav liquid-glass-pill ${navEngaged ? 'engaged' : ''}`}
+            className={`desktop-nav liquid-glass-pill water-glass-bar ${navEngaged ? 'engaged' : ''}`}
             aria-label="Main Navigation"
             onPointerEnter={() => setNavEngaged(true)}
-            onPointerMove={handlePillPointerMove}
-            onPointerLeave={handlePillPointerLeave}
+            onPointerMove={(e) => trackGlassGlow(desktopPillRef.current, e)}
+            onPointerLeave={() => {
+              clearGlassGlow(desktopPillRef.current);
+              setNavEngaged(false);
+            }}
           >
             <div className="nav-ambient-glow" aria-hidden="true" />
+            <div className="water-glass-sheen" aria-hidden="true" />
+
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.id;
+              const hasSplash = splashKey.id === item.id;
               return (
                 <a
                   key={item.id}
@@ -155,8 +206,18 @@ export default function Navbar() {
                   {isActive && (
                     <motion.span
                       layoutId="desktop-nav-pill"
-                      className="liquid-sliding-pill"
-                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                      className={`liquid-sliding-pill water-droplet-pill ${dropletStretch ? 'is-stretching' : ''}`}
+                      transition={DROPLET_SPRING}
+                    >
+                      <span className="droplet-specular-top" aria-hidden="true" />
+                      <span className="droplet-caustic-bottom" aria-hidden="true" />
+                    </motion.span>
+                  )}
+                  {hasSplash && (
+                    <span
+                      key={splashKey.count}
+                      className="droplet-tap-ripple"
+                      aria-hidden="true"
                     />
                   )}
                   <span className="nav-link-text">{item.label}</span>
@@ -165,11 +226,11 @@ export default function Navbar() {
             })}
           </nav>
 
-          {/* Right Controls: Sliding Orb Theme Toggle, CMS, CTA */}
+          {/* Right Liquid Glass Controls */}
           <div className="nav-cta-wrap">
             <button
               type="button"
-              className={`liquid-theme-toggle ${theme === 'light' ? 'is-light' : ''}`}
+              className={`liquid-theme-toggle water-glass-bar ${theme === 'light' ? 'is-light' : ''}`}
               onClick={toggleTheme}
               aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
               title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
@@ -187,7 +248,7 @@ export default function Navbar() {
 
             <button
               type="button"
-              className="admin-nav-trigger"
+              className="admin-nav-trigger water-glass-bar"
               onClick={() => setIsAdminOpen(true)}
               title="Open Live Portfolio CMS / Admin"
             >
@@ -197,7 +258,7 @@ export default function Navbar() {
 
             <a
               href="#contact"
-              className="talk-button"
+              className="talk-button water-glass-bar"
               onClick={() => handleNavClick('contact')}
             >
               <span>LET&apos;S TALK</span>
@@ -210,15 +271,24 @@ export default function Navbar() {
       {/* Bottom Fade Gradient Behind Mobile Floating Dock */}
       <div className="glass-fade-gradient" aria-hidden="true" />
 
-      {/* Mobile Floating Liquid Glass Dock with Expand/Collapse on Scroll */}
+      {/* Mobile Floating Liquid Glass Water-Droplet Dock */}
       <nav
         className={`mobile-liquid-dock ${dockMinimized ? 'minimized' : ''}`}
         aria-label="Mobile Navigation"
       >
-        <div className="mobile-dock-inner">
+        <div
+          ref={mobileDockRef}
+          className="mobile-dock-inner water-glass-bar"
+          onPointerMove={(e) => trackGlassGlow(mobileDockRef.current, e)}
+          onPointerLeave={() => clearGlassGlow(mobileDockRef.current)}
+        >
+          <div className="nav-ambient-glow" aria-hidden="true" />
+          <div className="water-glass-sheen" aria-hidden="true" />
+
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const isActive = activeSection === item.id;
+            const hasSplash = splashKey.id === item.id;
             return (
               <a
                 key={item.id}
@@ -230,8 +300,18 @@ export default function Navbar() {
                 {isActive && (
                   <motion.span
                     layoutId="mobile-dock-pill"
-                    className="mobile-sliding-pill"
-                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    className={`mobile-sliding-pill water-droplet-pill ${dropletStretch ? 'is-stretching' : ''}`}
+                    transition={DROPLET_SPRING}
+                  >
+                    <span className="droplet-specular-top" aria-hidden="true" />
+                    <span className="droplet-caustic-bottom" aria-hidden="true" />
+                  </motion.span>
+                )}
+                {hasSplash && (
+                  <span
+                    key={splashKey.count}
+                    className="droplet-tap-ripple"
+                    aria-hidden="true"
                   />
                 )}
                 <Icon size={17} className="mobile-dock-icon" />

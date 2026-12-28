@@ -3,7 +3,7 @@ import { portfolioData as defaultData } from '../data/portfolioData.js';
 
 const PortfolioContext = createContext(null);
 
-const STORAGE_KEY = 'milan_portfolio_cms_data_v7';
+const STORAGE_KEY = 'milan_portfolio_cms_data_v8';
 const AUTH_KEY = 'milan_portfolio_admin_auth';
 const THEME_KEY = 'milan_portfolio_theme_v2';
 
@@ -55,6 +55,13 @@ export function mergeWithDefaults(parsed = {}) {
       ...(parsed.hobbies || {}),
       left: Array.isArray(parsed.hobbies?.left) ? parsed.hobbies.left : defaultData.hobbies.left,
       right: Array.isArray(parsed.hobbies?.right) ? parsed.hobbies.right : defaultData.hobbies.right
+    },
+    particleText: {
+      ...defaultData.particleText,
+      ...(parsed.particleText || {}),
+      words: Array.isArray(parsed.particleText?.words)
+        ? parsed.particleText.words
+        : defaultData.particleText.words
     },
     footer: {
       ...defaultData.footer,

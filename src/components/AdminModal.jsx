@@ -299,6 +299,13 @@ export default function AdminModal() {
     }));
   };
 
+  const updateParticleText = (field, val) => {
+    setFormData((prev) => ({
+      ...prev,
+      particleText: { ...prev.particleText, [field]: val }
+    }));
+  };
+
   const updateFooter = (field, val) => {
     setFormData((prev) => ({
       ...prev,
@@ -491,6 +498,12 @@ export default function AdminModal() {
                 onClick={() => setActiveTab('hobbies')}
               >
                 <Sparkles size={14} /> HOBBIES
+              </button>
+              <button
+                className={`admin-tab-item ${activeTab === 'particle' ? 'active' : ''}`}
+                onClick={() => setActiveTab('particle')}
+              >
+                <Sparkles size={14} /> PARTICLE
               </button>
               <button
                 className={`admin-tab-item ${activeTab === 'socials' ? 'active' : ''}`}
@@ -1286,6 +1299,38 @@ export default function AdminModal() {
                             e.target.value.split('\n').map((s) => s.trim()).filter(Boolean)
                           )
                         }
+                      />
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* TAB: PARTICLE TEXT */}
+              {activeTab === 'particle' && (
+                <div className="admin-project-editor-card">
+                  <div className="proj-card-top">
+                    <span className="proj-idx">INTERACTIVE PARTICLE TEXT</span>
+                  </div>
+                  <div className="admin-form-grid">
+                    <div className="form-group-full">
+                      <label>Morphing Words (One per line)</label>
+                      <textarea
+                        rows={6}
+                        value={(formData.particleText?.words || []).join('\n')}
+                        onChange={(e) =>
+                          updateParticleText(
+                            'words',
+                            e.target.value.split('\n').map((w) => w.trim()).filter(Boolean)
+                          )
+                        }
+                      />
+                    </div>
+                    <div className="form-group-full">
+                      <label>Caption Hint</label>
+                      <input
+                        type="text"
+                        value={formData.particleText?.caption || ''}
+                        onChange={(e) => updateParticleText('caption', e.target.value)}
                       />
                     </div>
                   </div>
