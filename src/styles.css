@@ -5095,3 +5095,452 @@ html.theme-instant-switch *::after {
     animation: none !important;
   }
 }
+
+/* =====================================================================
+   COMPREHENSIVE MOBILE & TABLET DISPLAY OPTIMIZATION (<= 768px / <= 480px)
+   ===================================================================== */
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+button,
+a {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Tablet polish (<= 1024px) */
+@media (max-width: 1024px) {
+  .section-header-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+  .projects-grid {
+    grid-template-columns: 1fr !important;
+    gap: 22px;
+  }
+  .circuit-cards-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .circuit-diagram-area {
+    margin-bottom: 10px !important;
+  }
+}
+
+/* Phone & small tablet polish (<= 768px) */
+@media (max-width: 768px) {
+  .floating-nav-header {
+    padding: 10px 12px !important;
+  }
+  .floating-nav-header.nav-scrolled {
+    padding: 8px 12px !important;
+  }
+  .nav-container {
+    gap: 8px;
+  }
+  .liquid-logo-capsule {
+    padding: 4px 12px 4px 6px !important;
+    gap: 8px !important;
+  }
+  .logo-badge {
+    width: 32px !important;
+    height: 32px !important;
+  }
+  .logo-letters {
+    font-size: 0.8rem !important;
+  }
+  .brand-name {
+    font-size: 0.82rem !important;
+    letter-spacing: 1px !important;
+  }
+  .brand-tagline {
+    font-size: 0.56rem !important;
+    letter-spacing: 1.4px !important;
+  }
+  .nav-cta-wrap {
+    gap: 6px !important;
+  }
+  .liquid-theme-toggle {
+    width: 50px !important;
+    height: 28px !important;
+  }
+  .liquid-theme-toggle .theme-orb {
+    width: 22px !important;
+    height: 22px !important;
+  }
+  .liquid-theme-toggle.is-light .theme-orb {
+    transform: translateX(22px) !important;
+  }
+  .admin-nav-trigger {
+    padding: 6px 10px !important;
+    font-size: 0.68rem !important;
+  }
+
+  /* Safe-area support for floating bottom mobile dock */
+  .mobile-liquid-dock {
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+    left: 10px !important;
+    right: 10px !important;
+  }
+  .mobile-dock-inner {
+    padding: 5px 6px !important;
+    max-width: 100% !important;
+  }
+  .mobile-dock-item {
+    padding: 7px 2px !important;
+    font-size: 0.58rem !important;
+  }
+  .glass-fade-gradient {
+    height: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  /* Hero section */
+  .hero {
+    min-height: 100svh;
+    padding-top: 86px !important;
+    padding-bottom: 28px !important;
+    gap: 20px;
+  }
+  .hero-topline {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 8px;
+    font-size: 0.64rem !important;
+    letter-spacing: 1px !important;
+  }
+  .hero-badge-tag,
+  .live-status {
+    padding: 4px 10px !important;
+    border-radius: 999px;
+  }
+  .hero-copy {
+    max-width: 100% !important;
+  }
+  .eyebrow-chip {
+    font-size: 0.66rem !important;
+    letter-spacing: 1.2px !important;
+    padding: 5px 11px !important;
+    margin-bottom: 14px !important;
+  }
+  .hero-main-name {
+    font-size: clamp(2.85rem, 14vw, 4.2rem) !important;
+    line-height: 0.94 !important;
+    letter-spacing: -1.5px !important;
+    margin-bottom: 16px !important;
+  }
+  .hero-quote-box {
+    margin-bottom: 22px !important;
+    padding-left: 12px !important;
+  }
+  .hero-role-rotator {
+    font-size: 1.02rem !important;
+    gap: 7px !important;
+  }
+  .hero-role-slot {
+    font-size: 0.92rem !important;
+    padding: 2px 11px !important;
+  }
+  .hero-tagline-quote {
+    font-size: 0.98rem !important;
+  }
+  .hero-actions-row {
+    width: 100%;
+    gap: 10px !important;
+  }
+  .hero-actions-row .button {
+    flex: 1 1 100%;
+    justify-content: center;
+    padding: 13px 18px !important;
+    font-size: 0.8rem !important;
+  }
+  .avatar-caption-hud {
+    align-items: flex-start !important;
+    text-align: left !important;
+    margin-top: 4px;
+  }
+  .hud-line {
+    align-self: flex-start !important;
+    width: 96px !important;
+  }
+  .hero-bottom-bar {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 12px;
+    margin-top: 10px !important;
+    font-size: 0.64rem !important;
+  }
+
+  /* Section shells & headings */
+  .section-shell {
+    padding: 64px 16px !important;
+  }
+  .section-label {
+    font-size: 0.64rem !important;
+    letter-spacing: 1.8px !important;
+    margin-bottom: 16px !important;
+  }
+  .about-big-title,
+  .section-title,
+  .contact-main-heading {
+    font-size: clamp(1.9rem, 8.6vw, 2.6rem) !important;
+    line-height: 1.05 !important;
+  }
+
+  /* Editorial Moving Banner */
+  .editorial-live-banner {
+    min-height: 310px !important;
+  }
+  .editorial-black-mid {
+    height: 150px !important;
+  }
+  .editorial-cutout-foreground {
+    height: 295px !important;
+  }
+  .editorial-giant-word {
+    font-size: clamp(2.8rem, 13vw, 4.4rem) !important;
+  }
+  .editorial-starburst {
+    width: 34px !important;
+    height: 34px !important;
+  }
+
+  /* Tech marquee */
+  .tech-marquee-wrap {
+    padding: 13px 0 !important;
+  }
+  .tech-marquee-group {
+    gap: 24px !important;
+    padding-right: 24px !important;
+  }
+  .tech-marquee-item {
+    font-size: 0.68rem !important;
+    letter-spacing: 1.6px !important;
+  }
+
+  /* About */
+  .about-metrics-row {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+  }
+  .metric-box {
+    padding: 14px 12px !important;
+  }
+  .metric-val {
+    font-size: 1.45rem !important;
+  }
+  .bio-lead-card {
+    padding: 20px 18px !important;
+  }
+  .about-features-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  /* Skills */
+  .skills-tabs-wrap {
+    display: flex !important;
+    width: 100% !important;
+    border-radius: 18px !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 5px !important;
+    gap: 4px !important;
+  }
+  .skills-tabs-wrap::-webkit-scrollbar {
+    display: none;
+  }
+  .skills-tabs-wrap .skills-tab-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 8px 12px !important;
+    font-size: 0.72rem !important;
+  }
+  .skills-interactive-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  /* Projects */
+  .cinematic-project-card {
+    padding: 20px 16px !important;
+    transform-style: flat !important;
+  }
+  .project-heading {
+    font-size: 1.3rem !important;
+  }
+  .project-actions {
+    flex-wrap: wrap;
+    gap: 10px !important;
+  }
+  .project-hologram-preview {
+    margin-top: 16px !important;
+  }
+
+  /* Experience & Circuit Hub */
+  .timeline-container {
+    padding-left: 18px !important;
+  }
+  .timeline-card-content {
+    padding: 18px 16px !important;
+  }
+  .timeline-top-bar {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 6px;
+  }
+  .circuit-node-card {
+    padding: 20px 18px !important;
+  }
+
+  /* Contact */
+  .contact-form-panel {
+    padding: 20px 16px !important;
+  }
+  .contact-socials-row {
+    flex-wrap: wrap;
+    gap: 8px !important;
+  }
+  .contact-socials-row .social-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  /* Particle Text */
+  .particle-text-section {
+    padding: 28px 14px 60px !important;
+  }
+  .particle-text-shell {
+    padding: 18px 14px 16px !important;
+    border-radius: 16px !important;
+  }
+  .particle-canvas-stage {
+    height: 185px !important;
+  }
+  .particle-controls-row {
+    flex-direction: column;
+    align-items: stretch !important;
+  }
+  .particle-word-pills {
+    justify-content: center;
+  }
+  .particle-word-pill {
+    padding: 5px 10px !important;
+    font-size: 0.65rem !important;
+  }
+  .particle-burst-btn {
+    justify-content: center;
+    width: 100%;
+  }
+
+  /* Footer (extra bottom space so floating mobile dock never overlaps text) */
+  .cinematic-footer {
+    padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .footer-bottom-row {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+  }
+
+  /* Admin CMS Modal mobile layout */
+  .admin-overlay {
+    padding: 8px !important;
+  }
+  .admin-modal-card {
+    max-height: 92vh !important;
+    border-radius: 16px !important;
+  }
+  .admin-header {
+    flex-direction: column;
+    align-items: flex-start !important;
+    padding: 16px !important;
+    gap: 12px !important;
+  }
+  .admin-header-actions {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 6px !important;
+  }
+  .admin-tabs-nav {
+    padding: 10px 12px !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .admin-tabs-nav::-webkit-scrollbar {
+    display: none;
+  }
+  .admin-tab-panel {
+    padding: 14px !important;
+  }
+  .admin-form-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+  .form-group-full {
+    grid-column: span 1 !important;
+  }
+  .auth-input-row {
+    flex-direction: column;
+  }
+  .admin-skill-item-row {
+    flex-wrap: wrap;
+    gap: 6px !important;
+  }
+  .admin-skill-item-row .skill-input-name {
+    min-width: 140px;
+  }
+
+  /* Starting page mobile polish */
+  .sketch-stage {
+    padding: 20px 14px !important;
+  }
+  .sketch-welcome-chip {
+    margin-bottom: 18px !important;
+    font-size: 0.9rem !important;
+  }
+  .sketch-bottom-bar {
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .sketch-pct-readout {
+    font-size: 0.64rem !important;
+  }
+
+  /* Hide oversized parallax watermark stroke on phones so text stays super clean */
+  .backdrop-word {
+    font-size: 3.1rem !important;
+    opacity: 0.45;
+  }
+}
+
+/* Very small phones (<= 420px) */
+@media (max-width: 420px) {
+  .brand-tagline {
+    display: none !important;
+  }
+  .hero-main-name {
+    font-size: 2.65rem !important;
+  }
+  .mobile-dock-item span {
+    font-size: 0.54rem !important;
+  }
+  .sketch-big-letters {
+    font-size: 2.35rem !important;
+  }
+  .sketch-mascot-slot {
+    width: 68px !important;
+    height: 68px !important;
+  }
+  .sketch-signature-area {
+    padding-left: 56px !important;
+  }
+  .about-metrics-row {
+    grid-template-columns: 1fr !important;
+  }
+}

@@ -1,5 +1,5 @@
 import React, { useRef, useMemo } from 'react';
-import { useFrame, useLoader } from '@react-three/fiber';
+import { useFrame, useLoader, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 
 /**
@@ -10,6 +10,9 @@ import * as THREE from 'three';
 export default function CharacterModel({ mousePosition, isLight = false }) {
   const groupRef = useRef();
   const haloRef = useRef();
+  const { viewport } = useThree();
+  const isMobile = viewport.width < 3.8;
+  const isTablet = viewport.width >= 3.8 && viewport.width < 5.2;
 
   const texture = useLoader(THREE.TextureLoader, '/milan-sticker-cutout.png');
 
@@ -60,12 +63,14 @@ export default function CharacterModel({ mousePosition, isLight = false }) {
     }
   });
 
-  // Clean portrait height keeping generous clearance below the top navbar
-  const height = 2.02;
+  // Responsive portrait size & placement so it stays centered and crisp on phones
+  const height = isMobile ? 1.52 : isTablet ? 1.82 : 2.02;
   const width = height * (690 / 906);
+  const posX = isMobile ? 0 : isTablet ? 0.55 : 0.92;
+  const posY = isMobile ? 0.34 : isTablet ? -0.18 : -0.34;
 
   return (
-    <group position={[0.92, -0.34, 0]}>
+    <group position={[posX, posY, isMobile ? -0.6 : 0]}>
       <group ref={groupRef}>
         {/* Subtle studio crimson rim halo behind shoulders */}
         <mesh ref={haloRef} position={[0, 0.08, -0.18]}>
@@ -73,7 +78,7 @@ export default function CharacterModel({ mousePosition, isLight = false }) {
           <meshBasicMaterial
             color="#dc2626"
             transparent
-            opacity={isLight ? 0.1 : 0.18}
+            opacity={isLight ? (isMobile ? 0.08 : 0.1) : (isMobile ? 0.12 : 0.18)}
             depthWrite={false}
           />
         </mesh>
@@ -95,6 +100,7 @@ export default function CharacterModel({ mousePosition, isLight = false }) {
           <meshBasicMaterial
             map={texture}
             transparent
+            opacity={isMobile ? 0.35 : 1}
             alphaTest={0.05}
             side={THREE.DoubleSide}
             toneMapped={false}
