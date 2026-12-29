@@ -16,7 +16,18 @@ export default function LoadingScreen({ onComplete }) {
 
   const [progress, setProgress] = useState(0);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const [isManualBlink, setIsManualBlink] = useState(false);
   const completedRef = useRef(false);
+  const isDefaultMascot = /milan-mascot-head\.png(\?.*)?$/i.test(mascotUrl);
+
+  const triggerManualBlink = () => {
+    if (!isDefaultMascot) return;
+    setIsManualBlink(false);
+    requestAnimationFrame(() => {
+      setIsManualBlink(true);
+      setTimeout(() => setIsManualBlink(false), 220);
+    });
+  };
 
   const finishLoading = () => {
     if (completedRef.current) return;
@@ -124,18 +135,99 @@ export default function LoadingScreen({ onComplete }) {
 
             <motion.div
               className="sketch-mascot-slot"
+              onClick={triggerManualBlink}
+              title={isDefaultMascot ? 'Click to blink' : undefined}
               initial={{ opacity: 0, scale: 0.45, rotate: -14 }}
               animate={{ opacity: 1, scale: 1, rotate: 0 }}
               transition={{ type: 'spring', stiffness: 260, damping: 18, delay: 0.22 }}
               style={{
-                transform: `translate3d(${tilt.x}px, ${tilt.y}px, 0) rotate(${tilt.x * 0.45}deg)`
+                transform: `translate3d(${tilt.x}px, ${tilt.y}px, 0) rotate(${tilt.x * 0.45}deg)`,
+                cursor: isDefaultMascot ? 'pointer' : 'default'
               }}
             >
-              <img
-                src={mascotUrl}
-                alt={signatureName}
-                className="sketch-mascot-img"
-              />
+              {isDefaultMascot ? (
+                <svg
+                  className={`sketch-mascot-svg ${isManualBlink ? 'is-manual-blink' : ''}`}
+                  viewBox="0 0 662 948"
+                  xmlns="http://www.w3.org/2000/svg"
+                  role="img"
+                  aria-label={signatureName}
+                >
+                  <defs>
+                    <clipPath id="mascot-left-eye-clip">
+                      <rect x="134" y="462" width="149" height="55" rx="10" />
+                    </clipPath>
+                    <clipPath id="mascot-right-eye-clip">
+                      <rect x="376" y="462" width="149" height="55" rx="10" />
+                    </clipPath>
+                  </defs>
+
+                  <image
+                    href={mascotUrl}
+                    x="0"
+                    y="0"
+                    width="662"
+                    height="948"
+                    preserveAspectRatio="xMidYMid meet"
+                  />
+
+                  {/* Left eye animated ink eyelid */}
+                  <g clipPath="url(#mascot-left-eye-clip)">
+                    <rect
+                      className="mascot-lower-hide"
+                      x="134"
+                      y="492"
+                      width="149"
+                      height="28"
+                      fill="#f8f9f3"
+                    />
+                    <g className="mascot-lid">
+                      <path
+                        d="M128 400 H290 V497 Q210 516 128 498 Z"
+                        fill="#f8f9f3"
+                      />
+                      <path
+                        d="M144 495 Q210 511 273 501"
+                        fill="none"
+                        stroke="#0a0a0a"
+                        strokeWidth="6.5"
+                        strokeLinecap="round"
+                      />
+                    </g>
+                  </g>
+
+                  {/* Right eye animated ink eyelid */}
+                  <g clipPath="url(#mascot-right-eye-clip)">
+                    <rect
+                      className="mascot-lower-hide"
+                      x="376"
+                      y="492"
+                      width="149"
+                      height="28"
+                      fill="#f8f9f3"
+                    />
+                    <g className="mascot-lid">
+                      <path
+                        d="M370 400 H532 V498 Q450 516 370 497 Z"
+                        fill="#f8f9f3"
+                      />
+                      <path
+                        d="M386 501 Q450 511 515 495"
+                        fill="none"
+                        stroke="#0a0a0a"
+                        strokeWidth="6.5"
+                        strokeLinecap="round"
+                      />
+                    </g>
+                  </g>
+                </svg>
+              ) : (
+                <img
+                  src={mascotUrl}
+                  alt={signatureName}
+                  className="sketch-mascot-img"
+                />
+              )}
             </motion.div>
 
             <motion.span

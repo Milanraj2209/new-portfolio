@@ -63,9 +63,9 @@ export default function CharacterModel({ mousePosition, isLight = false }) {
     }
   });
 
-  // Responsive portrait size & placement so it stays centered and crisp on phones
-  const height = isMobile ? 1.52 : isTablet ? 1.82 : 2.02;
-  const width = height * (690 / 906);
+  // Responsive portrait size & placement matching the exact 948x987 blazer cutout ratio
+  const height = isMobile ? 1.56 : isTablet ? 1.86 : 2.04;
+  const width = height * (948 / 987);
   const posX = isMobile ? 0 : isTablet ? 0.55 : 0.92;
   const posY = isMobile ? 0.34 : isTablet ? -0.18 : -0.34;
 

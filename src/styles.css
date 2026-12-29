@@ -4047,7 +4047,7 @@ html.theme-instant-switch *::after {
     linear-gradient(90deg, rgba(10, 10, 10, 0.085) 1px, transparent 1px),
     radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.65), transparent 55%) !important;
   background-size: 46px 46px, 46px 46px, 100% 100% !important;
-  border-color: rgba(220, 38, 38, 0.4) !important;
+  border-color: transparent !important;
 }
 
 .sketch-stage {
@@ -4141,13 +4141,83 @@ html.theme-instant-switch *::after {
   transition: transform 0.14s ease-out;
   will-change: transform;
 }
-.sketch-mascot-img {
+.sketch-mascot-img,
+.sketch-mascot-svg {
   width: 100%;
   height: 100%;
   object-fit: contain;
   filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.16));
   user-select: none;
   pointer-events: none;
+  overflow: visible;
+}
+
+.mascot-lid {
+  transform: translateY(-64px);
+  animation: mascot-eye-blink 2s cubic-bezier(0.45, 0, 0.2, 1) 0.3s infinite;
+  will-change: transform;
+}
+
+.mascot-lower-hide {
+  opacity: 0;
+  animation: mascot-lower-blink 2s cubic-bezier(0.45, 0, 0.2, 1) 0.3s infinite;
+  will-change: opacity;
+}
+
+.sketch-mascot-svg.is-manual-blink .mascot-lid {
+  animation: mascot-eye-blink-once 0.18s cubic-bezier(0.45, 0, 0.2, 1) forwards;
+}
+
+.sketch-mascot-svg.is-manual-blink .mascot-lower-hide {
+  animation: mascot-lower-blink-once 0.18s cubic-bezier(0.45, 0, 0.2, 1) forwards;
+}
+
+@keyframes mascot-eye-blink {
+  0%, 38%, 45%, 80%, 86%, 91%, 96%, 100% {
+    transform: translateY(-64px);
+  }
+  41.5% {
+    transform: translateY(0px);
+  }
+  83% {
+    transform: translateY(0px);
+  }
+  93.5% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes mascot-lower-blink {
+  0%, 39.5%, 43.5%, 81.5%, 84.5%, 92%, 95%, 100% {
+    opacity: 0;
+  }
+  41.2%, 42% {
+    opacity: 1;
+  }
+  82.7%, 83.4% {
+    opacity: 1;
+  }
+  93.1%, 93.9% {
+    opacity: 1;
+  }
+}
+
+@keyframes mascot-eye-blink-once {
+  0%, 100% {
+    transform: translateY(-64px);
+  }
+  45%, 55% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes mascot-lower-blink-once {
+  0%, 28%, 72%, 100% {
+    opacity: 0;
+  }
+  46%, 54% {
+    opacity: 1;
+  }
 }
 
 .sketch-signature-area {
