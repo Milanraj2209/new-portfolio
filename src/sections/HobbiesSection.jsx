@@ -63,18 +63,20 @@ export default function HobbiesSection() {
       let strokeColor;
       if (isSideActive) {
         strokeColor = depth > 5
-          ? `rgba(239, 68, 68, ${0.44 + (depth / maxDepth) * 0.46})`
+          ? (isLight
+              ? `rgba(127, 29, 29, ${0.5 + (depth / maxDepth) * 0.42})`
+              : `rgba(201, 164, 92, ${0.46 + (depth / maxDepth) * 0.46})`)
           : isLight
-            ? 'rgba(185, 28, 28, 0.72)'
-            : 'rgba(239, 68, 68, 0.7)';
+            ? 'rgba(107, 23, 23, 0.78)'
+            : 'rgba(201, 164, 92, 0.75)';
       } else if (isLight) {
         strokeColor = depth > 6
-          ? 'rgba(220, 38, 38, 0.34)'
-          : `rgba(10, 10, 10, ${Math.max(0.12, 0.46 - depth * 0.036)})`;
+          ? 'rgba(127, 29, 29, 0.36)'
+          : `rgba(22, 22, 24, ${Math.max(0.12, 0.46 - depth * 0.036)})`;
       } else {
         strokeColor = depth > 6
-          ? 'rgba(239, 68, 68, 0.36)'
-          : `rgba(255, 255, 255, ${Math.max(0.1, 0.36 - depth * 0.03)})`;
+          ? 'rgba(201, 164, 92, 0.4)'
+          : `rgba(234, 231, 223, ${Math.max(0.12, 0.38 - depth * 0.03)})`;
       }
 
       ctx.beginPath();
@@ -88,10 +90,10 @@ export default function HobbiesSection() {
         ctx.beginPath();
         ctx.arc(x2, y2, isSideActive ? 1.7 : 1.05, 0, Math.PI * 2);
         ctx.fillStyle = isSideActive
-          ? 'rgba(239, 68, 68, 0.92)'
+          ? (isLight ? 'rgba(127, 29, 29, 0.92)' : 'rgba(223, 190, 123, 0.95)')
           : isLight
-            ? 'rgba(220, 38, 38, 0.45)'
-            : 'rgba(255, 255, 255, 0.35)';
+            ? 'rgba(127, 29, 29, 0.45)'
+            : 'rgba(201, 164, 92, 0.48)';
         ctx.fill();
       }
 

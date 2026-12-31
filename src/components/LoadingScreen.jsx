@@ -251,7 +251,7 @@ export default function LoadingScreen({ onComplete }) {
             >
               <motion.path
                 d="M44 64 C 14 64, 14 34, 24 10"
-                stroke="#dc2626"
+                stroke="#7f1d1d"
                 strokeWidth="2.6"
                 strokeLinecap="round"
                 initial={{ pathLength: 0 }}
@@ -260,7 +260,7 @@ export default function LoadingScreen({ onComplete }) {
               />
               <motion.path
                 d="M15 20 L24 9 L33 21"
-                stroke="#dc2626"
+                stroke="#7f1d1d"
                 strokeWidth="2.6"
                 strokeLinecap="round"
                 strokeLinejoin="round"

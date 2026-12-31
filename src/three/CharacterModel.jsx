@@ -76,20 +76,20 @@ export default function CharacterModel({ mousePosition, isLight = false }) {
         <mesh ref={haloRef} position={[0, 0.08, -0.18]}>
           <circleGeometry args={[1.05, 64]} />
           <meshBasicMaterial
-            color="#dc2626"
+            color={isLight ? '#7f1d1d' : '#C9A45C'}
             transparent
-            opacity={isLight ? (isMobile ? 0.08 : 0.1) : (isMobile ? 0.12 : 0.18)}
+            opacity={isLight ? (isMobile ? 0.08 : 0.1) : (isMobile ? 0.11 : 0.16)}
             depthWrite={false}
           />
         </mesh>
 
         {/* Crisp thin concentric outer studio ring */}
         <mesh position={[0, 0.08, -0.16]}>
-          <ringGeometry args={[1.04, 1.056, 80]} />
+          <ringGeometry args={[1.04, 1.058, 96]} />
           <meshBasicMaterial
-            color={isLight ? '#0a0a0a' : '#ef4444'}
+            color={isLight ? '#161618' : '#C9A45C'}
             transparent
-            opacity={isLight ? 0.2 : 0.42}
+            opacity={isLight ? 0.2 : 0.55}
             depthWrite={false}
           />
         </mesh>
@@ -111,7 +111,7 @@ export default function CharacterModel({ mousePosition, isLight = false }) {
         <mesh position={[0, -height / 2 + 0.16, 0.03]}>
           <planeGeometry args={[width * 1.15, 0.44]} />
           <meshBasicMaterial
-            color={isLight ? '#efefef' : '#050505'}
+            color={isLight ? '#f4f1ec' : '#08090B'}
             alphaMap={fadeTexture}
             transparent
             opacity={1}

@@ -35,12 +35,13 @@ export default function ProjectsSection() {
       {/* Featured Projects Interactive Showcase */}
       <div className="projects-grid">
         {projects.map((project, idx) => {
+          const isFlagship = project.id === 'socialpulse-ai' || idx === 0;
           const isSelected = activeProject === idx;
 
           return (
             <motion.article
               key={project.id}
-              className={`cinematic-project-card ${isSelected ? 'active-card' : ''}`}
+              className={`cinematic-project-card ${isFlagship ? 'featured-flagship-card' : ''} ${isSelected ? 'active-card' : ''}`}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-50px' }}
@@ -49,7 +50,7 @@ export default function ProjectsSection() {
               style={{ '--project-accent': project.accentColor }}
             >
               <div className="project-top-meta">
-                <span className="project-index">/{project.number}</span>
+                <span className="project-index">/{project.number}{isFlagship ? ' · FLAGSHIP FEATURE' : ''}</span>
                 <span className="project-badge" style={{ borderColor: project.accentColor }}>
                   <i style={{ background: project.accentColor }} />
                   {project.badge}

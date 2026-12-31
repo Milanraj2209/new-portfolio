@@ -48,7 +48,7 @@ export default function ContactSection() {
           particleCount: 80,
           spread: 70,
           origin: { y: 0.7 },
-          colors: ['#dc2626', '#ef4444', '#ffffff', '#111111']
+          colors: ['#C9A45C', '#DFBE7B', '#EAE7DF', '#08090B']
         });
       } else {
         const mailtoLink = `mailto:${recipientEmail}?subject=${encodeURIComponent(

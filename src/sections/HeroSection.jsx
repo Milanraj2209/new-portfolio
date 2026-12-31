@@ -57,9 +57,12 @@ export default function HeroSection() {
           </div>
 
           <h1 className="hero-main-name">
-            {firstName.toUpperCase()} <br />
-            <span className="gradient-highlight">
-              {lastName.toUpperCase()}<span className="dot-pulse">.</span>
+            <span className="liquid-3d-script liquid-3d-script-primary">
+              {firstName.toLowerCase()}
+            </span>
+            <br />
+            <span className="liquid-3d-script">
+              {lastName.toLowerCase()}<span className="dot-pulse">.</span>
             </span>
           </h1>
 

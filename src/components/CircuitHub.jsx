@@ -49,14 +49,14 @@ export default function CircuitHub() {
         >
           <defs>
             <linearGradient id="pulseRed" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="rgba(220,38,38,0)" />
-              <stop offset="50%" stopColor="#ef4444" />
-              <stop offset="100%" stopColor="#ffffff" />
+              <stop offset="0%" stopColor="rgba(201,164,92,0)" />
+              <stop offset="50%" stopColor="#C9A45C" />
+              <stop offset="100%" stopColor="#EAE7DF" />
             </linearGradient>
             <linearGradient id="pulseWhite" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="rgba(255,255,255,0)" />
-              <stop offset="55%" stopColor="#ffffff" />
-              <stop offset="100%" stopColor="#dc2626" />
+              <stop offset="0%" stopColor="rgba(234,231,223,0)" />
+              <stop offset="55%" stopColor="#EAE7DF" />
+              <stop offset="100%" stopColor="#C9A45C" />
             </linearGradient>
             <filter id="traceGlow" x="-30%" y="-30%" width="160%" height="160%">
               <feGaussianBlur stdDeviation="2.4" result="blur" />
@@ -119,7 +119,7 @@ export default function CircuitHub() {
 
           <rect x="421" y="26" width="158" height="64" rx="10" className="circuit-chip-body" strokeWidth="1.4" />
           <rect x="427" y="32" width="146" height="52" rx="7" className="circuit-chip-inner" strokeWidth="0.9" />
-          <circle cx="436" cy="41" r="2.2" fill="#ef4444" className="circuit-chip-led" />
+          <circle cx="436" cy="41" r="2.2" fill="#C9A45C" className="circuit-chip-led" />
           <text x="500" y="55" textAnchor="middle" className="circuit-chip-label">
             {chipLabel}
           </text>

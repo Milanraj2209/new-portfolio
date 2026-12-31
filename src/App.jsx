@@ -38,6 +38,39 @@ export default function App() {
         </AnimatePresence>
 
         <AmbientEffects />
+        {/* Global SVG filter for 3D glossy inflated liquid script typography */}
+        <svg width="0" height="0" style={{ position: 'absolute', pointerEvents: 'none' }} aria-hidden="true">
+          <defs>
+            <filter id="liquid-3d-gloss" x="-25%" y="-25%" width="150%" height="150%" colorInterpolationFilters="sRGB">
+              <feGaussianBlur in="SourceAlpha" stdDeviation="3.4" result="blur" />
+              <feDiffuseLighting in="blur" surfaceScale="5.5" diffuseConstant="0.95" lightingColor="#ffffff" result="diffuse">
+                <feDistantLight azimuth="225" elevation="52" />
+              </feDiffuseLighting>
+              <feComposite in="diffuse" in2="SourceAlpha" operator="in" result="diffuseIn" />
+              <feSpecularLighting in="blur" surfaceScale="6.5" specularConstant="1.35" specularExponent="28" lightingColor="#fffdf6" result="spec">
+                <fePointLight x="-80" y="-120" z="220" />
+              </feSpecularLighting>
+              <feComposite in="spec" in2="SourceAlpha" operator="in" result="specIn" />
+              <feBlend in="SourceGraphic" in2="diffuseIn" mode="multiply" result="shaded" />
+              <feComposite in="specIn" in2="shaded" operator="over" result="glossy" />
+              <feDropShadow dx="4" dy="8" stdDeviation="6" floodColor="#000000" floodOpacity="0.55" />
+            </filter>
+            <filter id="liquid-3d-gloss-sm" x="-20%" y="-20%" width="140%" height="140%" colorInterpolationFilters="sRGB">
+              <feGaussianBlur in="SourceAlpha" stdDeviation="1.8" result="blur" />
+              <feDiffuseLighting in="blur" surfaceScale="3.8" diffuseConstant="0.95" lightingColor="#ffffff" result="diffuse">
+                <feDistantLight azimuth="225" elevation="55" />
+              </feDiffuseLighting>
+              <feComposite in="diffuse" in2="SourceAlpha" operator="in" result="diffuseIn" />
+              <feSpecularLighting in="blur" surfaceScale="4.4" specularConstant="1.25" specularExponent="24" lightingColor="#fffdf6" result="spec">
+                <fePointLight x="-60" y="-90" z="180" />
+              </feSpecularLighting>
+              <feComposite in="spec" in2="SourceAlpha" operator="in" result="specIn" />
+              <feBlend in="SourceGraphic" in2="diffuseIn" mode="multiply" result="shaded" />
+              <feComposite in="specIn" in2="shaded" operator="over" result="glossy" />
+              <feDropShadow dx="2" dy="4" stdDeviation="3.5" floodColor="#000000" floodOpacity="0.42" />
+            </filter>
+          </defs>
+        </svg>
         <ScrollBackdropText />
         <ScrollProgressBar />
         <CustomCursor />

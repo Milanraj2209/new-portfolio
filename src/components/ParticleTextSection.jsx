@@ -90,8 +90,8 @@ export default function ParticleTextSection() {
         // ~22% crimson-red accent particles, rest jet-black (light) or crisp white (dark)
         const isAccent = (i * 17 + t.x) % 9 < 2;
         const color = isAccent
-          ? (isLight ? '#dc2626' : '#ef4444')
-          : (isLight ? '#111111' : '#ffffff');
+          ? (isLight ? '#7f1d1d' : '#C9A45C')
+          : (isLight ? '#161618' : '#EAE7DF');
 
         if (i < existing.length) {
           const p = existing[i];

@@ -15,12 +15,12 @@ export default function Scene() {
     <Canvas camera={{ position: [0, 0.15, 5.4], fov: 36 }} dpr={[1, 1.7]} gl={{ alpha: true, antialias: true }}>
       <Suspense fallback={null}>
         <ambientLight intensity={0.85} />
-        <spotLight position={[0, 5, 3]} angle={0.48} penumbra={0.9} intensity={95} color="#fff5f5" />
-        <pointLight position={[-2.2, 0.2, 2]} intensity={18} color="#dc2626" />
-        <pointLight position={[2.4, -0.3, 1]} intensity={12} color="#ffffff" />
+        <spotLight position={[0, 5, 3]} angle={0.48} penumbra={0.9} intensity={95} color="#EAE7DF" />
+        <pointLight position={[-2.2, 0.2, 2]} intensity={18} color="#C9A45C" />
+        <pointLight position={[2.4, -0.3, 1]} intensity={12} color="#EAE7DF" />
         <LightBeam />
         <Stars radius={36} depth={22} count={1100} factor={2.2} saturation={0} fade speed={0.35} />
-        <Sparkles count={85} scale={[7, 5, 3]} size={1.5} speed={0.25} opacity={0.42} color="#ef4444" />
+        <Sparkles count={85} scale={[7, 5, 3]} size={1.5} speed={0.25} opacity={0.42} color="#DFBE7B" />
         <Float speed={1.25} rotationIntensity={0.035} floatIntensity={0.18}>
           <Avatar />
         </Float>

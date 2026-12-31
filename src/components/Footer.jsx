@@ -31,43 +31,51 @@ export default function Footer() {
 
           <div className="footer-links-col">
             <span className="footer-group-title">SITEMAP</span>
-            <div className="footer-nav-links">
-              <a href="#home">Home</a>
-              <a href="#about">About</a>
-              <a href="#skills">Skills</a>
-              <a href="#projects">Projects</a>
-              <a href="#experience">Experience</a>
-              <a href="#hobbies">Hobbies</a>
-              <a href="#contact">Contact</a>
-            </div>
+            <nav aria-label="Footer navigation">
+              <ul className="footer-nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#hobbies">Hobbies</a></li>
+                <li><a href="#contact">Contact</a></li>
+              </ul>
+            </nav>
           </div>
 
           <div className="footer-social-col">
             <span className="footer-group-title">CONNECT</span>
-            <div className="footer-social-links">
-              <a
-                href={profile.socials.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-              >
-                <Github size={18} />
-                <span>GitHub</span>
-              </a>
-              <a
-                href={profile.socials.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-              >
-                <Linkedin size={18} />
-                <span>LinkedIn</span>
-              </a>
-              <a href={`mailto:${profile.email}`} aria-label="Email">
-                <Mail size={18} />
-                <span>Email</span>
-              </a>
-            </div>
+            <ul className="footer-social-links">
+              <li>
+                <a
+                  href={profile.socials.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub"
+                >
+                  <Github size={16} />
+                  <span>GitHub</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={profile.socials.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                >
+                  <Linkedin size={16} />
+                  <span>LinkedIn</span>
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${profile.email}`} aria-label="Email">
+                  <Mail size={16} />
+                  <span>Email</span>
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
 

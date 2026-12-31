@@ -1,4 +1,8 @@
 import { useEffect } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const MAGNETIC_SELECTOR =
   '.button, .talk-button, .social-btn, .project-btn, .back-to-top-btn, .loader-enter-btn';
@@ -28,7 +32,55 @@ export default function MotionEffects() {
     );
     headings.forEach((h) => observer.observe(h));
 
-    // 2. Magnetic Buttons (desktop fine-pointer)
+    // 2. Subtle GSAP ScrollTrigger editorial animations
+    const gsapCtx = gsap.context(() => {
+      gsap.utils.toArray('.section-label').forEach((el) => {
+        gsap.from(el, {
+          y: 14,
+          opacity: 0,
+          duration: 0.75,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 88%',
+            once: true
+          }
+        });
+      });
+
+      gsap.utils.toArray('.about-feature-card, .metric-box').forEach((el, i) => {
+        gsap.from(el, {
+          y: 18,
+          opacity: 0,
+          duration: 0.65,
+          delay: (i % 3) * 0.08,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 90%',
+            once: true
+          }
+        });
+      });
+
+      const heroGlow = document.querySelector('.hero-ambient-glow');
+      if (heroGlow) {
+        gsap.to(heroGlow, {
+          yPercent: 18,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#home',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.8
+          }
+        });
+      }
+    });
+
+    // 3. Magnetic Buttons (desktop fine-pointer)
     let activeBtn = null;
 
     const resetBtn = (btn) => {
@@ -68,6 +120,7 @@ export default function MotionEffects() {
     document.addEventListener('pointerleave', onLeave);
 
     return () => {
+      gsapCtx.revert();
       observer.disconnect();
       resetBtn(activeBtn);
       document.removeEventListener('pointermove', onMove);

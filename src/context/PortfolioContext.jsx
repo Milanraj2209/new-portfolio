@@ -5,7 +5,7 @@ const PortfolioContext = createContext(null);
 
 const STORAGE_KEY = 'milan_portfolio_cms_data_v8';
 const AUTH_KEY = 'milan_portfolio_admin_auth';
-const THEME_KEY = 'milan_portfolio_theme_v2';
+const THEME_KEY = 'milan_portfolio_theme_v3';
 
 export function mergeWithDefaults(parsed = {}) {
   return {
@@ -90,7 +90,7 @@ export function PortfolioProvider({ children }) {
     } catch (e) {
       // ignore storage errors
     }
-    return 'light';
+    return 'dark';
   });
 
   useEffect(() => {
@@ -102,7 +102,7 @@ export function PortfolioProvider({ children }) {
     }
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'light' ? '#efefef' : '#050505');
+      metaTheme.setAttribute('content', theme === 'light' ? '#f4f1ec' : '#08090B');
     }
   }, [theme]);
 
